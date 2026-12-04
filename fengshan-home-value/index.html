@@ -14,31 +14,46 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 html{font-size:125%}
-:root{--bg:#ffffff;--fg:#1f2933;--sub:#5b6770;--gold:#b8860b;--navy:#12284c;--card:#f5f7fa;--line:#dde3ea}
-@media (prefers-color-scheme:dark){:root{--bg:#10151c;--fg:#e8edf2;--sub:#a3afbb;--gold:#e0b04a;--navy:#8fb2ec;--card:#18202a;--line:#2a3542}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans TC","微軟正黑體",sans-serif;line-height:1.75}
-.wrap{max-width:860px;margin:0 auto;padding:0 16px}
-header.hero{background:var(--navy);color:#fff;padding:40px 0}
-header.hero h1{margin:0 0 10px;font-size:1.9rem;line-height:1.3}
-header.hero p{margin:0 0 16px;opacity:.92}
-.badge{display:inline-block;background:var(--gold);color:#fff;border-radius:99px;padding:2px 12px;font-size:.95rem;margin-bottom:10px}
-section{padding:28px 0;border-bottom:1px solid var(--line)}
-h2{color:var(--navy);margin:0 0 14px;font-size:1.4rem}
-.btn{display:inline-block;background:var(--gold);color:#fff;text-decoration:none;border-radius:10px;padding:12px 28px;font-size:1.1rem;margin:6px 6px 6px 0}
-.btn.line{background:#06a85a}
-ol.steps{padding-left:1.3em;margin:0}
-ol.steps li{margin:6px 0}
-ul.spec{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
-ul.spec li{background:var(--card);border-radius:8px;padding:10px 14px}
-a.card{display:block;background:var(--card);border-radius:12px;padding:16px;text-decoration:none;color:var(--fg)}
-a.card b{color:var(--gold)}
-details{background:var(--card);border-radius:10px;padding:10px 16px;margin:8px 0}
-details p{margin:6px 0 2px}
-summary{cursor:pointer;color:var(--navy)}
-.note{color:var(--sub);font-size:.95rem}
-.cta{background:var(--card);border-radius:14px;padding:22px;text-align:center}
-footer{padding:24px 0;color:var(--sub);font-size:.95rem}
+:root{--ink:#3b2a20;--sun:#ffd23f;--orange:#ff9f1c;--sky:#bfe8ff;--mint:#c9f2d5;--pink:#ffd3e0;--lemon:#fff3b0;--lav:#e4d9ff;--peach:#ffe0c2}
+body{margin:0;color:var(--ink);font-family:"Noto Sans TC","微軟正黑體",sans-serif;line-height:1.7;
+  background:linear-gradient(180deg,#e9f7ff 0,#fff9e3 35%,#e9f7ff 100%);color-scheme:light}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+a{color:#0b61c4}
+.hero{padding:22px 0 8px}
+.hero .card{background:var(--lemon);border:4px solid var(--ink);border-radius:30px;box-shadow:7px 7px 0 var(--ink);overflow:hidden}
+.hero img.banner{display:block;width:100%;height:auto;border-bottom:4px solid var(--ink)}
+.hero .txt{padding:18px 22px 24px;text-align:center}
+.badge{display:inline-block;background:#ff6b6b;color:#fff;border:3px solid var(--ink);border-radius:99px;padding:2px 16px;font-size:.9rem;font-weight:700}
+h1{margin:10px 0 6px;font-size:1.9rem;line-height:1.35}
+h1 em{font-style:normal;background:linear-gradient(transparent 60%,var(--sun) 60%)}
+.btn{display:inline-block;text-decoration:none;font-weight:800;font-size:1.1rem;border:3px solid var(--ink);border-radius:99px;padding:10px 24px;margin:8px 6px;box-shadow:4px 4px 0 var(--ink);color:var(--ink);background:var(--sun)}
+.btn.line{background:#06b34f;color:#fff}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+section{padding:26px 0 6px}
+h2{display:inline-block;margin:0 0 16px;font-size:1.3rem;background:#ff6b6b;color:#fff;border:3px solid var(--ink);border-radius:18px;padding:4px 20px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-1deg)}
+h2.alt{background:#2f9bff}
+h2.alt2{background:#2fb86a}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tile{display:flex;gap:14px;align-items:flex-start;border:3px solid var(--ink);border-radius:22px;padding:14px 16px;box-shadow:5px 5px 0 var(--ink)}
+.tile img{width:72px;height:72px;flex:none}
+.tile b{display:block;font-size:1.05rem}
+.tile span{display:block;font-size:.95rem}
+.c1{background:var(--sky)}.c2{background:var(--mint)}.c3{background:var(--pink)}.c4{background:var(--lemon)}.c5{background:var(--lav)}.c6{background:var(--peach)}
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));counter-reset:s}
+.step{position:relative;border:3px solid var(--ink);border-radius:22px;padding:34px 14px 14px;text-align:center;box-shadow:5px 5px 0 var(--ink)}
+.step img{width:84px;height:84px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:-10px;width:44px;height:44px;border-radius:50%;background:#ff6b6b;color:#fff;border:3px solid var(--ink);font-weight:800;font-size:1.2rem;line-height:38px;text-align:center}
+.step p{margin:6px 0 0;font-size:.98rem}
+.teaser{margin:22px 0 4px;background:var(--sun);border:4px dashed var(--ink);border-radius:24px;padding:16px 18px;text-align:center;font-size:1.15rem;font-weight:800}
+.card2{display:block;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px 16px;box-shadow:5px 5px 0 var(--ink);text-decoration:none;color:var(--ink)}
+.note{font-size:.95rem;color:#6a584c}
+details{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px 14px;margin:10px 0;box-shadow:4px 4px 0 var(--ink)}
+summary{cursor:pointer;font-size:1.05rem}
+.cta{margin:26px 0;background:var(--pink);border:4px solid var(--ink);border-radius:30px;box-shadow:7px 7px 0 var(--ink);padding:20px;text-align:center}
+.cta h2{transform:none}
+footer{padding:20px 0 30px;font-size:.95rem;color:#6a584c;text-align:center}
+@media (max-width:480px){h1{font-size:1.6rem}.tile img{width:60px;height:60px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"鳳山文山特區房子值多少？免費估價","description":"台慶不動產楊竣翔用內政部實價登錄與周邊成交，免費為鳳山、文山特區屋主估價。","inLanguage":"zh-Hant-TW","dateModified":"2026-12-04","about":{"@type":"Service","name":"鳳山文山特區房屋免費估價","serviceType":"不動產買賣估價","areaServed":[{"@type":"Place","name":"高雄市鳳山區"},{"@type":"Place","name":"高雄市文山特區"}],"provider":{"@type":"RealEstateAgent","name":"楊竣翔","telephone":"+886-926-292-538","worksFor":{"@type":"Organization","name":"台慶不動產（凱璿慕理不動產有限公司）"}}}}
@@ -57,65 +72,70 @@ footer{padding:24px 0;color:var(--sub);font-size:.95rem}
 <body>
 
 <header class="hero"><div class="wrap">
+<div class="card">
+<img class="banner" src="img/hero.jpg" width="1400" height="788" alt="卡通房仲拿著放大鏡，旁邊有社區大樓、小房子、愛心與長條圖，代表免費房屋估價">
+<div class="txt">
 <span class="badge">鳳山・文山特區 屋主專區</span>
-<h1>您的房子現在值多少？<br>免費幫您估出好賣的價格</h1>
+<h1>您的房子現在值多少？<br><em>免費幫您估出好賣的價格</em></h1>
 <p>用內政部實價登錄與周邊真實成交估價，數字有憑有據。</p>
 <a class="btn" href="tel:+886926292538">☎ 打電話估價 0926-292-538</a>
 <a class="btn line" href="https://line.me/ti/p/~0926292538" target="_blank" rel="noopener">LINE 加好友估價</a>
+</div></div>
 </div></header>
 
 <main class="wrap">
 
 <section>
 <h2>為什麼找我估價</h2>
-<ul class="spec">
-<li>📊 用實價登錄估：同社區、周邊近一年成交逐筆比對</li>
-<li>🏘 在地專做：鳳山、文山特區社區行情長期整理</li>
-<li>💬 講得清楚：每個數字都告訴您依據，不灌水</li>
-<li>🆓 完全免費：估完再決定要不要委託</li>
-</ul>
+<div class="grid">
+<div class="tile c1"><img src="img/b1.webp" width="72" height="72" alt="長條圖與放大鏡" loading="lazy"><div><b>用實價登錄估</b><span>同社區、周邊近一年成交逐筆比對</span></div></div>
+<div class="tile c2"><img src="img/b2.webp" width="72" height="72" alt="社區房子與定位針" loading="lazy"><div><b>在地專做</b><span>鳳山、文山特區社區行情長期整理</span></div></div>
+<div class="tile c3"><img src="img/b3.webp" width="72" height="72" alt="對話氣泡與燈泡" loading="lazy"><div><b>講得清楚</b><span>每個數字都告訴您依據，不灌水</span></div></div>
+<div class="tile c4"><img src="img/b4.webp" width="72" height="72" alt="禮物盒與愛心" loading="lazy"><div><b>完全免費</b><span>估完再決定要不要委託</span></div></div>
+</div>
 </section>
 
 <section>
-<h2>估價流程</h2>
-<ol class="steps">
-<li>打電話或傳 LINE，告訴我社區名稱或地址、樓層、坪數。</li>
-<li>我查同社區與周邊近一年的實價登錄成交，整理比較。</li>
-<li>依樓層、格局、車位、屋況調整，給您好賣的價格區間與依據。</li>
-<li>您決定要不要委託；委託後，公司網路平台與社群同步曝光。</li>
+<h2 class="alt">估價流程</h2>
+<ol class="steps" style="padding:0">
+<li class="step c1" style="list-style:none"><img src="img/b5.webp" width="84" height="84" alt="手機與對話" loading="lazy"><p>打電話或傳 LINE，告訴我社區名稱或地址、樓層、坪數。</p></li>
+<li class="step c2" style="list-style:none"><img src="img/b6.webp" width="84" height="84" alt="放大鏡與文件" loading="lazy"><p>我查同社區與周邊近一年的實價登錄成交，整理比較。</p></li>
+<li class="step c3" style="list-style:none"><img src="img/b7.webp" width="84" height="84" alt="天秤與價格吊牌" loading="lazy"><p>依樓層、格局、車位、屋況調整，給您好賣的價格區間與依據。</p></li>
+<li class="step c4" style="list-style:none"><img src="img/b8.webp" width="84" height="84" alt="握手與鑰匙" loading="lazy"><p>您決定要不要委託；委託後，公司網路平台與社群同步曝光。</p></li>
 </ol>
 </section>
 
 <section>
-<h2>委託後，我為您做的 14 件事（專屬快速成交方法）</h2>
-<ol class="steps">
-<li><b>實價登錄估價</b>：同社區與周邊近一年成交逐筆比對，開價有憑有據。</li>
-<li><b>周邊競品分析</b>：同社區、周邊在賣的物件價格放在一起比，找出最好賣的位置。</li>
-<li><b>專業修圖</b>：照片拉正、校色、去雜物，讓買方第一眼就想點進來看。</li>
-<li><b>空屋虛擬裝潢示意</b>：空屋也看得到住進去的樣子（示意圖會清楚標示）。</li>
-<li><b>格局圖重新繪製</b>：房間怎麼配置，買方一眼看懂。</li>
-<li><b>物件短影音</b>：一支影片帶買方「走進」您家。</li>
-<li><b>宣傳 DM 文宣圖</b>：重點、價格、聯絡方式，一張圖看完。</li>
-<li><b>生活圈地圖</b>：交通、學區、商圈，一張圖說清楚。</li>
-<li><b>多平台同步刊登</b>：5168 售屋網、樂屋網等網路平台一起曝光。</li>
-<li><b>近百個 FB 售屋社團曝光</b>：新物件上架就同步分享出去。</li>
-<li><b>每日買方配對</b>：每天把您的房子和手上等待中的買方需求比對，主動通知適合的買方。</li>
-<li><b>公司促銷社群推播</b>：公司與夥伴的促銷社群一起幫您找買方。</li>
-<li><b>買方簡報</b>：整理社區行情、買方要準備的稅費，讓買方安心做決定。</li>
-<li><b>銷售期間定期回報</b>：帶看、詢問、市場變化跟您說，需要調整價格時用數據說明。</li>
-</ol>
-<p style="font-size:1.1rem"><b>還有多項特殊方法，歡迎打電話或傳 LINE，當面向您匯報。</b></p>
+<h2 class="alt2">委託後，我為您做的 14 件事（專屬快速成交方法）</h2>
+<div class="grid">
+<div class="tile c1"><img src="img/a01.webp" width="72" height="72" alt="房子、放大鏡與長條圖" loading="lazy"><div><b>1. 實價登錄估價</b><span>同社區與周邊近一年成交逐筆比對，開價有憑有據。</span></div></div>
+<div class="tile c2"><img src="img/a02.webp" width="72" height="72" alt="三棟房子與天秤" loading="lazy"><div><b>2. 周邊競品分析</b><span>同社區、周邊在賣的物件價格放在一起比，找出最好賣的位置。</span></div></div>
+<div class="tile c3"><img src="img/a03.webp" width="72" height="72" alt="相機與魔法棒" loading="lazy"><div><b>3. 專業修圖</b><span>照片拉正、校色、去雜物，讓買方第一眼就想點進來看。</span></div></div>
+<div class="tile c4"><img src="img/a04.webp" width="72" height="72" alt="沙發與盆栽" loading="lazy"><div><b>4. 空屋虛擬裝潢示意</b><span>空屋也看得到住進去的樣子（示意圖會清楚標示）。</span></div></div>
+<div class="tile c5"><img src="img/a05.webp" width="72" height="72" alt="平面圖與尺" loading="lazy"><div><b>5. 格局圖重新繪製</b><span>房間怎麼配置，買方一眼看懂。</span></div></div>
+<div class="tile c6"><img src="img/a06.webp" width="72" height="72" alt="手機播放影片" loading="lazy"><div><b>6. 物件短影音</b><span>一支影片帶買方「走進」您家。</span></div></div>
+<div class="tile c1"><img src="img/a07.webp" width="72" height="72" alt="宣傳海報" loading="lazy"><div><b>7. 宣傳 DM 文宣圖</b><span>重點、價格、聯絡方式，一張圖看完。</span></div></div>
+<div class="tile c2"><img src="img/a08.webp" width="72" height="72" alt="地圖與定位針" loading="lazy"><div><b>8. 生活圈地圖</b><span>交通、學區、商圈，一張圖說清楚。</span></div></div>
+<div class="tile c3"><img src="img/a09.webp" width="72" height="72" alt="電腦螢幕與多個視窗" loading="lazy"><div><b>9. 多平台同步刊登</b><span>5168 售屋網、樂屋網等網路平台一起曝光。</span></div></div>
+<div class="tile c4"><img src="img/a10.webp" width="72" height="72" alt="擴音喇叭與對話氣泡" loading="lazy"><div><b>10. 近百個 FB 售屋社團曝光</b><span>新物件上架就同步分享出去。</span></div></div>
+<div class="tile c5"><img src="img/a11.webp" width="72" height="72" alt="拼圖與愛心" loading="lazy"><div><b>11. 每日買方配對</b><span>每天把您的房子和手上等待中的買方需求比對，主動通知適合的買方。</span></div></div>
+<div class="tile c6"><img src="img/a12.webp" width="72" height="72" alt="鈴鐺與通知" loading="lazy"><div><b>12. 公司促銷社群推播</b><span>公司與夥伴的促銷社群一起幫您找買方。</span></div></div>
+<div class="tile c1"><img src="img/a13.webp" width="72" height="72" alt="簡報板與計算機" loading="lazy"><div><b>13. 買方簡報</b><span>整理社區行情、買方要準備的稅費，讓買方安心做決定。</span></div></div>
+<div class="tile c2"><img src="img/a14.webp" width="72" height="72" alt="日曆與打勾清單" loading="lazy"><div><b>14. 銷售期間定期回報</b><span>帶看、詢問、市場變化跟您說，需要調整價格時用數據說明。</span></div></div>
+</div>
+<div class="teaser">還有多項特殊方法，歡迎打電話或傳 LINE，當面向您匯報。</div>
 <p class="note">每間房子狀況不同，依實際需要搭配使用。</p>
 </section>
 
 <section>
 <h2>文山特區社區行情</h2>
-<a class="card" href="/wenshan-juhui/"><b>文山聚匯（文山聚滙）</b><br>鳳山文山特區｜大郡建設 13 層 108 戶｜近一年成交均價約 31.8 萬/坪（含車位）</a>
+<a class="card2" href="/wenshan-juhui/"><b>文山聚匯（文山聚滙）</b><br>鳳山文山特區｜大郡建設 13 層 108 戶｜近一年成交均價約 31.8 萬/坪（含車位）</a>
 <p class="note">更多社區陸續整理中。資料來源：內政部實價登錄。</p>
 </section>
 
 <section>
-<h2>屋主常見問題</h2>
+<h2 class="alt">屋主常見問題</h2>
+
 <p class="note">整理：台慶不動產 楊竣翔｜更新日期：2026 年 12 月 4 日</p>
 <details open><summary><b>我家房子現在賣得到多少？</b></summary><p>會先查同社區與周邊近一年的內政部實價登錄成交，再依樓層、坪數、格局、車位與屋況調整，給您一個好賣的價格區間，並說明每個數字的依據。</p></details>
 <details open><summary><b>估價要錢嗎？</b></summary><p>免費。估完您再決定要不要委託銷售。</p></details>
@@ -123,12 +143,13 @@ footer{padding:24px 0;color:var(--sub);font-size:.95rem}
 <details open><summary><b>房子多久能賣掉？</b></summary><p>主要看開價、屋況與當時市場。開價貼近實價登錄行情、屋況整理好，通常比較快遇到買方；估價時會一併給您建議。</p></details>
 <details open><summary><b>為什麼建議專任委託？</b></summary><p>專任委託由一位專人負責到底，價格統一、資訊一致，公司的網路平台與社群會同步曝光，帶看、議價都由同一人掌握，買方信任度更高。</p></details>
 <details open><summary><b>文山特區的社區行情去哪裡看？</b></summary><p>本站整理了文山特區社區的實價登錄行情與近期成交，例如<a href="/wenshan-juhui/">文山聚匯（文山聚滙）</a>近一年成交均價約每坪 31.8 萬元（含車位）。</p></details>
+
 </section>
 
 <section>
+<div class="cta">
 <h2>想賣房，先問楊竣翔</h2>
 <p>我是台慶不動產的楊竣翔，2020 年取得不動產營業員證照，專做住宅、店面、商用不動產、土地與廠房。一通電話，免費幫您估出好賣的價格。</p>
-<div class="cta">
 <a class="btn" href="tel:+886926292538">☎ 0926-292-538</a>
 <a class="btn line" href="https://line.me/ti/p/~0926292538" target="_blank" rel="noopener">LINE 加好友估價</a>
 </div>
