@@ -16,22 +16,76 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"高雄社區行情與買賣｜台慶 楊竣翔","url":"https://show2-yang.github.io/","inLanguage":"zh-Hant-TW"}</script>
 <style>
 html{font-size:125%}
-:root{--bg:#fff;--fg:#1f2933;--gold:#b8860b;--navy:#12284c;--card:#f5f7fa}
-@media (prefers-color-scheme:dark){:root{--bg:#10151c;--fg:#e8edf2;--gold:#e0b04a;--navy:#8fb2ec;--card:#18202a}}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans TC","微軟正黑體",sans-serif;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:32px 16px}
-h1{color:var(--navy)}
-a.card{display:block;background:var(--card);border-radius:12px;padding:16px;margin:10px 0;text-decoration:none;color:var(--fg)}
-a.card b{color:var(--gold)}
+*{box-sizing:border-box}
+:root{--ink:#3b2a20;--sun:#ffd23f;--sky:#bfe8ff;--mint:#c9f2d5;--pink:#ffd3e0;--lemon:#fff3b0}
+body{margin:0;color:var(--ink);font-family:"Noto Sans TC","微軟正黑體",sans-serif;line-height:1.7;
+  background:linear-gradient(180deg,#e9f7ff 0,#fff9e3 35%,#e9f7ff 100%);color-scheme:light}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+a{color:#0b61c4}
+.hero{padding:22px 0 8px}
+.hero .card{background:var(--lemon);border:4px solid var(--ink);border-radius:30px;box-shadow:7px 7px 0 var(--ink);overflow:hidden}
+.hero img.banner{display:block;width:100%;height:auto;border-bottom:4px solid var(--ink)}
+.hero .txt{padding:18px 22px 22px;text-align:center}
+.badge{display:inline-block;background:#ff6b6b;color:#fff;border:3px solid var(--ink);border-radius:99px;padding:2px 16px;font-size:.9rem;font-weight:700}
+h1{margin:10px 0 6px;font-size:1.8rem;line-height:1.35}
+h1 em{font-style:normal;background:linear-gradient(transparent 60%,var(--sun) 60%)}
+.btn{display:inline-block;text-decoration:none;font-weight:800;font-size:1.1rem;border:3px solid var(--ink);border-radius:99px;padding:10px 24px;margin:8px 6px;box-shadow:4px 4px 0 var(--ink);color:var(--ink);background:var(--sun)}
+.btn.line{background:#06b34f;color:#fff}
+section{padding:26px 0 6px}
+h2{display:inline-block;margin:0 0 16px;font-size:1.3rem;background:#ff6b6b;color:#fff;border:3px solid var(--ink);border-radius:18px;padding:4px 20px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-1deg)}
+h2.alt{background:#2f9bff}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+a.card2{display:block;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:12px;box-shadow:5px 5px 0 var(--ink);text-decoration:none;color:var(--ink)}
+a.card2 img.ph{display:block;width:100%;height:auto;border-radius:14px;border:3px solid var(--ink);margin-bottom:10px}
+a.card2 b{font-size:1.1rem}
+a.card2 .row{display:flex;gap:12px;align-items:center}
+a.card2 .row img{width:76px;height:76px;flex:none}
+.note{font-size:.95rem;color:#6a584c}
+.cta{margin:26px 0;background:var(--pink);border:4px solid var(--ink);border-radius:30px;box-shadow:7px 7px 0 var(--ink);padding:20px;text-align:center}
+@media (max-width:480px){h1{font-size:1.55rem}}
 </style>
 </head>
-<body><div class="wrap">
-<h1>高雄社區行情與買賣</h1>
-<p>台慶不動產 楊竣翔，整理高雄各社區大樓的實價登錄行情與近期成交。</p>
+<body>
+
+<header class="hero"><div class="wrap">
+<div class="card">
+<img class="banner" src="img/hero.jpg" width="1400" height="788" alt="卡通房仲拿著放大鏡，旁邊有社區大樓、小房子、愛心與長條圖">
+<div class="txt">
+<span class="badge">台慶不動產 楊竣翔</span>
+<h1>高雄社區行情與買賣<br><em>實價登錄看得清楚</em></h1>
+<p>整理高雄各社區大樓的實價登錄行情與近期成交。買屋、賣屋、免費估價，一通電話就好。</p>
+<a class="btn" href="tel:+886926292538">☎ 0926-292-538</a>
+<a class="btn line" href="https://line.me/ti/p/~0926292538" target="_blank" rel="noopener">LINE 加好友</a>
+</div></div>
+</div></header>
+
+<main class="wrap">
+
+<section>
 <h2>社區行情整理</h2>
-<a class="card" href="/wenshan-juhui/"><img src="/wenshan-juhui/hero-s.jpg" width="836" height="470" alt="文山聚匯社區行情主視覺" style="width:100%;height:auto;border-radius:8px;display:block;margin-bottom:8px"><b>文山聚匯（文山聚滙）</b><br>鳳山文山特區｜近一年成交均價約 31.8 萬/坪（含車位）</a>
-<h2>屋主專區</h2>
-<a class="card" href="/fengshan-home-value/"><b>鳳山文山特區房子值多少？免費估價</b><br>用實價登錄與周邊成交，免費幫您估出好賣的價格</a>
-<p>買屋、賣屋、免費估價：<a href="tel:+886926292538">0926-292-538</a>｜<a href="https://line.me/ti/p/~0926292538" target="_blank" rel="noopener">LINE 加好友</a></p>
-</div></body>
+<div class="grid">
+<a class="card2" href="/wenshan-juhui/"><img class="ph" src="/wenshan-juhui/hero-s.jpg" width="836" height="470" alt="文山聚匯社區行情主視覺" loading="lazy"><b>文山聚匯（文山聚滙）</b><br>鳳山文山特區｜近一年成交均價約 31.8 萬/坪（含車位）</a>
+</div>
+<p class="note">更多社區陸續整理中。資料來源：內政部實價登錄。</p>
+</section>
+
+<section>
+<h2 class="alt">屋主專區</h2>
+<div class="grid">
+<a class="card2" href="/fengshan-home-value/"><div class="row"><img src="img/b7.webp" width="76" height="76" alt="天秤與價格吊牌" loading="lazy"><div><b>鳳山文山特區房子值多少？免費估價</b><br>用實價登錄與周邊成交，免費幫您估出好賣的價格</div></div></a>
+</div>
+</section>
+
+<section>
+<div class="cta">
+<h2>買屋、賣屋、免費估價</h2>
+<p>電話或 LINE，直接問楊竣翔。</p>
+<a class="btn" href="tel:+886926292538">☎ 0926-292-538</a>
+<a class="btn line" href="https://line.me/ti/p/~0926292538" target="_blank" rel="noopener">LINE 加好友</a>
+</div>
+</section>
+
+</main>
+
+</body>
 </html>
