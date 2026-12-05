@@ -1,0 +1,6 @@
+【12/05 23:59 全站改版已上線】標題全部改成「○○房價行情｜實價登錄約○萬/坪」，Google 要重新收錄。下次申請時先送這 3 個：
+https://show2-yang.github.io/
+https://show2-yang.github.io/fengshan-home-value/
+https://show2-yang.github.io/map/
+其餘社區頁照下面清單繼續送；Search Console 的 Sitemap 也重新提交一次。
+
