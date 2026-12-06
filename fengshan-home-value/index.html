@@ -75,6 +75,7 @@ footer{padding:20px 0 30px;font-size:.95rem;color:#6a584c;text-align:center}
 .dbar h2{margin:0}
 .dsel{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.05rem;white-space:nowrap;width:100%}
 .dsel select{font:inherit;font-weight:700;min-height:46px;padding:6px 36px 6px 14px;border:3px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--ink);flex:1;min-width:0}
+.dsel input{font:inherit;font-weight:700;min-height:46px;padding:6px 14px;border:3px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--ink);flex:1 1 0;min-width:0;width:0}
 .card2[hidden],.dh[hidden]{display:none}
 .dbar{max-width:100%}.dsel{min-width:0;max-width:100%}.dsel select{width:0;flex:1 1 0;min-width:0;max-width:100%}
 #cardgrid{min-width:0}
@@ -87,6 +88,7 @@ footer{padding:20px 0 30px;font-size:.95rem;color:#6a584c;text-align:center}
 #cardgrid .dh .dhs small{display:block;font-size:.85rem;opacity:.85}
 #cardgrid .dh a{margin-left:auto;background:#243b5a;color:#fff;border-radius:999px;padding:6px 18px;text-decoration:none;font-weight:800;font-size:1rem;white-space:nowrap}
 </style>
+<style id="mylist-css">#mylist{max-width:980px;margin:28px auto 0;padding:0 16px}#mylist .mlbox{background:#fff;border:3px solid var(--ink,#3b2a20);border-radius:22px;box-shadow:5px 5px 0 var(--ink,#3b2a20);padding:18px 16px;text-align:center}#mylist h2{margin:0 0 6px;font-size:24px;background:none;border:none;box-shadow:none;padding:0;color:var(--ink,#3b2a20)}#mylist p{margin:0 0 12px;font-size:16px;line-height:1.6}#mylist .mlb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#mylist .mlb a{flex:1 1 220px;display:block;font-weight:800;font-size:18px;padding:13px 10px;border:3px solid var(--ink,#3b2a20);border-radius:16px;box-shadow:3px 3px 0 var(--ink,#3b2a20);text-decoration:none;color:#fff;background:#d4573d}#mylist .mlb a.r{background:#243b5a}</style>
 <link id="theme" rel="stylesheet" href="/theme.css?v=1206b">
 <!--GA4--><script async src="https://www.googletagmanager.com/gtag/js?id=G-WWV3GV51B5"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-WWV3GV51B5");document.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"",m="";if(h.indexOf("tel:")==0)m="phone";else if(h.indexOf("line.me")>-1)m="line";else if(h.indexOf("/fengshan-home-value/")>-1)m="estimate";if(m)gtag("event","contact_click",{method:m,link_text:(a.innerText||"").trim().slice(0,30)})});</script><script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zodp1tiaa0");</script><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png"><meta property="og:locale" content="zh_TW"><!--/GA4-->
 </head>
@@ -150,7 +152,7 @@ footer{padding:20px 0 30px;font-size:.95rem;color:#6a584c;text-align:center}
 </section>
 
 <section>
-<div class="dbar"><div class="dbar"><div class="dbar"><h2>高雄各區社區行情</h2><label class="dsel">選擇區域 <select id="dsel" aria-label="選擇要查詢的區域"><option value="all">全部 26 區（1132 個社區）</option><option value="7">高雄市區七區（614 個社區）</option><option value="左營">左營區（141）</option><option value="鼓山">鼓山區（140）</option><option value="三民">三民區（125）</option><option value="新興">新興區（30）</option><option value="前金">前金區（30）</option><option value="苓雅">苓雅區（77）</option><option value="前鎮">前鎮區（71）</option><option value="鳳山">鳳山區（131）</option><option value="仁武">仁武區（52）</option><option value="楠梓">楠梓區（155）</option><option value="橋頭">橋頭區（25）</option><option value="鹽埕">鹽埕區（9）</option><option value="岡山">岡山區（12）</option><option value="小港">小港區（43）</option><option value="湖內">湖內區（4）</option><option value="美濃">美濃區（1）</option><option value="阿蓮">阿蓮區（4）</option><option value="路竹">路竹區（1）</option><option value="燕巢">燕巢區（7）</option><option value="梓官">梓官區（6）</option><option value="大社">大社區（6）</option><option value="大樹">大樹區（8）</option><option value="鳥松">鳥松區（12）</option><option value="大寮">大寮區（26）</option><option value="旗津">旗津區（1）</option><option value="林園">林園區（15）</option></select></label></div>
+<div class="dbar"><div class="dbar"><div class="dbar"><h2>高雄各區社區行情</h2><label class="dsel">選擇區域 <select id="dsel" aria-label="選擇要查詢的區域"><option value="all">全部 26 區（1132 個社區）</option><option value="7">高雄市區七區（614 個社區）</option><option value="左營">左營區（141）</option><option value="鼓山">鼓山區（140）</option><option value="三民">三民區（125）</option><option value="新興">新興區（30）</option><option value="前金">前金區（30）</option><option value="苓雅">苓雅區（77）</option><option value="前鎮">前鎮區（71）</option><option value="鳳山">鳳山區（131）</option><option value="仁武">仁武區（52）</option><option value="楠梓">楠梓區（155）</option><option value="橋頭">橋頭區（25）</option><option value="鹽埕">鹽埕區（9）</option><option value="岡山">岡山區（12）</option><option value="小港">小港區（43）</option><option value="湖內">湖內區（4）</option><option value="美濃">美濃區（1）</option><option value="阿蓮">阿蓮區（4）</option><option value="路竹">路竹區（1）</option><option value="燕巢">燕巢區（7）</option><option value="梓官">梓官區（6）</option><option value="大社">大社區（6）</option><option value="大樹">大樹區（8）</option><option value="鳥松">鳥松區（12）</option><option value="大寮">大寮區（26）</option><option value="旗津">旗津區（1）</option><option value="林園">林園區（15）</option></select></label><label class="dsel">搜尋社區 <input type="search" id="dq" placeholder="輸入社區名或路名" autocomplete="off" aria-label="輸入文字搜尋社區"></label></div>
 <p class="note" id="dcount"></p>
 <div class="grid" id="cardgrid">
 <div class="dh" data-dh="左營"><div class="dr"><span class="dn">📍 左營區</span><a href="https://line.me/ti/p/~0926292538" target="_blank" rel="noopener">免費估價請按</a></div><p class="dhs"><span class="hl">單價最高：<b>城揚H&A（城揚 H&A）</b> 約 52.8 萬/坪</span><span class="hl">單價最低：<b>太子西雅圖（太子西雅圖大樓）</b> 約 17.4 萬/坪</span><small>（本區整理 141 個社區，近期成交均價、含車位）</small></p></div>
@@ -1337,11 +1339,13 @@ footer{padding:20px 0 30px;font-size:.95rem;color:#6a584c;text-align:center}
 </section>
 
 <p class="note" id="disc1206">本服務為市場行情分析與開價建議，非不動產估價師出具之估價報告。</p>
-<script id="dsel-js">(function(){var s=document.getElementById('dsel');if(!s)return;var cs=[].slice.call(document.querySelectorAll('#cardgrid .card2'));var D7=['左營','鼓山','三民','新興','前金','苓雅','前鎮'];var n=document.getElementById('dcount');
-function f(){var v=s.value,c=0;cs.forEach(function(a){var d=a.getAttribute('data-d'),ok=v==='all'||(v==='7'?D7.indexOf(d)>-1:d===v);a.hidden=!ok;if(ok)c++});[].slice.call(document.querySelectorAll('#cardgrid .dh')).forEach(function(h){var d=h.getAttribute('data-dh');h.hidden=!(v==='all'||(v==='7'?D7.indexOf(d)>-1:d===v))});if(n)n.textContent='目前顯示 '+c+' 個社區';}
-s.addEventListener('change',f);f();})();</script>
+<script id="dsel-js">(function(){var s=document.getElementById('dsel');if(!s)return;var q=document.getElementById('dq');var cs=[].slice.call(document.querySelectorAll('#cardgrid .card2'));var hs=[].slice.call(document.querySelectorAll('#cardgrid .dh'));var D7=['左營','鼓山','三民','新興','前金','苓雅','前鎮'];var n=document.getElementById('dcount');
+var tx=cs.map(function(a){return (a.textContent+' '+(a.getAttribute('data-d')||'')+'區').toLowerCase().replace(/\s+/g,'')});
+function f(){var v=s.value,k=q?q.value.toLowerCase().replace(/\s+/g,''):'',c=0,show={};cs.forEach(function(a,i){var d=a.getAttribute('data-d'),ok=k?tx[i].indexOf(k)>-1:(v==='all'||(v==='7'?D7.indexOf(d)>-1:d===v));a.hidden=!ok;if(ok){c++;show[d]=1}});hs.forEach(function(h){h.hidden=!show[h.getAttribute('data-dh')]});if(n)n.textContent=k?(c?'搜尋到 '+c+' 個社區':'找不到符合的社區，換個字試試，或直接 LINE 問我'):'目前顯示 '+c+' 個社區';}
+s.addEventListener('change',function(){if(q)q.value='';f()});if(q)q.addEventListener('input',f);f();})();</script>
 </main>
 
+<section id="mylist"><div class="mlbox"><h2>🏠 看我目前在賣的房子</h2><p>想知道我手上有哪些房子？以下兩個網站可以看到我所有物件的照片、坪數與價格。</p><div class="mlb"><a href="https://realtor.houseprice.tw/agent/buy/0926292538/" target="_blank" rel="noopener">5168 售屋網｜我的全部物件</a><a class="r" href="https://vip.rakuya.com.tw/0926292538/sell" target="_blank" rel="noopener">樂屋網｜我的全部物件</a></div></div></section>
 <footer><div class="wrap">
 <a href="/">更多高雄社區行情</a>｜台慶不動產 楊竣翔｜凱璿慕理不動產有限公司　經紀人：王鈺鳳(111)高市字第01488號｜行情資料來自內政部實價登錄，僅供參考。
 </div></footer>
