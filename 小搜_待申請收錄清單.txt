@@ -4,3 +4,5 @@ https://show2-yang.github.io/fengshan-home-value/
 https://show2-yang.github.io/map/
 其餘社區頁照下面清單繼續送；Search Console 的 Sitemap 也重新提交一次。
 
+
+12/07 晚：/about/ 已按「要求建立索引」兩次，因瀏覽器畫面卡住無法確認是否成功；隔幾天用網址檢查再看一次，若仍是「未編入索引」且沒有「已要求」，再申請。
