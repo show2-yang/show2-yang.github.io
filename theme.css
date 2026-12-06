@@ -38,3 +38,7 @@ h1 em{background:linear-gradient(transparent 62%,rgba(245,185,66,.65) 62%)}
 /* 12/06 老闆：整行只剩 1～2 個字很突兀 → 短文字用平均換行（balance），長段落用避免孤字（pretty） */
 h1,h2,h3,.step p,.tile span,.tile b,.note,.dh span,.dhs,.teaser,.badge,.idbox span,.card2,.vcard b,summary,.trustcard span,.lead,.fcount,.cta p{text-wrap:balance}
 p,li,details p{text-wrap:pretty}
+/* 12/06 認識 楊竣翔：名字與榮譽要顯眼 */
+.trustcard b{font-size:1.35rem}
+.trustcard b .nm{font-style:normal;font-size:1.7rem;font-weight:900;color:#d4573d;letter-spacing:2px}
+.trustcard span.honor{display:inline-block;margin-top:4px;padding:3px 14px;background:#fff1cf;color:#d4573d;border:2px solid #f5b942;border-radius:999px;font-weight:900;font-size:1.05rem}
