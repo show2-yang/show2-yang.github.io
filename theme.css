@@ -42,3 +42,5 @@ p,li,details p{text-wrap:pretty}
 .trustcard b{font-size:1.35rem}
 .trustcard b .nm{font-style:normal;font-size:1.7rem;font-weight:900;color:#d4573d;letter-spacing:2px}
 .trustcard span.honor{display:inline-block;margin-top:4px;padding:3px 14px;background:#fff1cf;color:#d4573d;border:2px solid #f5b942;border-radius:999px;font-weight:900;font-size:1.05rem}
+/* 12/06 榮譽標籤：寬度跟著字、一行放完、置中 */
+.trustcard span.honor{display:block;width:fit-content;max-width:100%;white-space:nowrap;text-align:center;font-size:clamp(.8rem,3.9vw,1.05rem);padding:3px 12px}
