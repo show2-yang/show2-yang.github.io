@@ -20,8 +20,6 @@ h1 em{background:linear-gradient(transparent 62%,rgba(245,185,66,.65) 62%)}
 .chip.on{background:#f5b942}
 .step:before{background:#d4573d}
 .note{color:#5b6b80}
-#clist .dh{background:#243b5a;color:#fff}
-#clist .dh a{background:#f5b942;color:#243b5a}
 .idbox b{color:#d4573d;letter-spacing:1px}
 .mbar a{background:#f5b942;color:#243b5a}.mbar a.l{background:#06a33c;color:#fff}.mbar a.v{background:#d4573d;color:#fff}
 .hero .card{background:var(--lemon)}
