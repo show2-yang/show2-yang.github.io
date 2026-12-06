@@ -1,0 +1,27 @@
+/* 12/06 老闆：風格介於卡通與正式之間。全站共用的配色覆蓋檔（每頁最後載入）。
+   深藍當墨色＋暖白底＋柔和色塊；粗黑框改細藍框、硬陰影變輕；保留圓角與可愛感。 */
+:root{--ink:#243b5a;--sun:#f5b942;--sky:#e6f1fb;--mint:#e3f3ea;--pink:#fbe7e9;--lemon:#fff6df;--lav:#ece9f8;--peach:#fde9d8;--orange:#f5b942}
+body{color:var(--ink);background:linear-gradient(180deg,#f3f8fc 0,#fffaf0 40%,#f3f8fc 100%)}
+a{color:#1d5fa8}
+.hero .card,.hero img.banner,.badge,.btn,h2,a.card2,a.card2 img.ph,.card2,.cta,.tile,.step,details,.chip,.finder input,.mbar a,.idbox,.dh,.dh a,.near a,.ownbtn,.dsel select,.step:before{border-width:2px}
+.hero img.banner{border-bottom-width:2px}
+.teaser{border-width:3px}
+.hero .card,.cta{box-shadow:4px 4px 0 rgba(36,59,90,.16)}
+.btn,h2,a.card2,.card2,.tile,.step,details,.idbox,.dh,.near a,.ownbtn,.dsel select{box-shadow:3px 3px 0 rgba(36,59,90,.18)}
+.badge{background:#d4573d}
+h2{background:#d4573d}
+h2.alt{background:#3b78b5}
+h2.alt2{background:#3f9a72}
+h1 em{background:linear-gradient(transparent 62%,rgba(245,185,66,.65) 62%)}
+.btn{background:var(--sun);color:#243b5a}
+.btn.line{background:#06a33c;color:#fff}
+.teaser{background:#fff1cf}
+.cta{background:var(--pink)}
+.chip.on{background:#f5b942}
+.step:before{background:#d4573d}
+.note{color:#5b6b80}
+#clist .dh{background:#243b5a;color:#fff}
+#clist .dh a{background:#f5b942;color:#243b5a}
+.idbox b{color:#d4573d;letter-spacing:1px}
+.mbar a{background:#f5b942;color:#243b5a}.mbar a.l{background:#06a33c;color:#fff}.mbar a.v{background:#d4573d;color:#fff}
+.hero .card{background:var(--lemon)}
