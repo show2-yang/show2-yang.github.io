@@ -34,3 +34,7 @@ h1 em{background:linear-gradient(transparent 62%,rgba(245,185,66,.65) 62%)}
 .trustpics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
 .trustpics a{display:block;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff}
 .trustpics img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+
+/* 12/06 老闆：整行只剩 1～2 個字很突兀 → 短文字用平均換行（balance），長段落用避免孤字（pretty） */
+h1,h2,h3,.step p,.tile span,.tile b,.note,.dh span,.dhs,.teaser,.badge,.idbox span,.card2,.vcard b,summary,.trustcard span,.lead,.fcount,.cta p{text-wrap:balance}
+p,li,details p{text-wrap:pretty}
