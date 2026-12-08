@@ -6,3 +6,11 @@ https://show2-yang.github.io/map/
 
 
 12/07 晚：/about/ 已按「要求建立索引」兩次，因瀏覽器畫面卡住無法確認是否成功；隔幾天用網址檢查再看一次，若仍是「未編入索引」且沒有「已要求」，再申請。
+
+【12/08 同編號分頁新上線 6 頁，待申請收錄】（另 sq-14036 改成合群新城全區頁、sq-12582 改回蘇黎世、sq-37566 為 28行館，內容有更新也可重送）
+https://show2-yang.github.io/sq-14036-xiao/
+https://show2-yang.github.io/sq-14036-he/
+https://show2-yang.github.io/sq-14036-ai/
+https://show2-yang.github.io/sq-14036-xin/
+https://show2-yang.github.io/sq-37566-2/
+https://show2-yang.github.io/sq-12582-2/
