@@ -1,0 +1,101 @@
+/* 12/18 老闆選定新風格：B＋C 混合＋可愛風（深藍頂部、米色底、圓角柔和色塊、大數字、圓體標題）。
+   這支樣式表放在每頁所有樣式之後，覆蓋舊的卡通貼紙風；由 小搜_新版外觀.py 自動加到全站。 */
+:root{--sk-bg:#f7f1e8;--sk-band:#f1e6d6;--sk-fg:#1d2b40;--sk-mute:#6f6a66;--sk-navy:#12243d;--sk-navy2:#c3cddc;--sk-acc:#d9825b;--sk-acc-d:#b8613a;--sk-teal:#1f8f84;--sk-teal-d:#156860;--sk-peach:#fbe9de;--sk-sage:#e6efe4;--sk-sky:#e4ecf4;--sk-butter:#fbf0cf;--sk-lav:#ece6f6;--sk-line:#ecdfcd;
+  --sk-head:"Huninn","Noto Sans TC","PingFang TC","微軟正黑體",sans-serif;--sk-body:"Noto Sans TC","PingFang TC","微軟正黑體",sans-serif;--sk-num:"IBM Plex Sans","Noto Sans TC",sans-serif}
+html{font-size:112.5%!important}
+body.sk{background:var(--sk-bg)!important;color:var(--sk-fg)!important;font-family:var(--sk-body)!important;-webkit-font-smoothing:antialiased}
+.sk a{color:#1f6f8b}
+.sk .wrap{max-width:1080px}
+.sk .sk-h{display:none!important}
+
+/* 上方選單 */
+.sk-top{background:var(--sk-navy);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:60}
+.sk-top .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.sk-brand{display:flex;flex-direction:column;line-height:1.15;color:#fff!important;text-decoration:none;flex:none}
+.sk-brand b{font-family:var(--sk-head);font-weight:400;font-size:20px;letter-spacing:.04em}.sk-brand span{font-size:12px;color:var(--sk-navy2)}
+.sk-nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.sk-nav::-webkit-scrollbar{display:none}
+.sk-nav a{white-space:nowrap;color:var(--sk-navy2)!important;text-decoration:none;font-size:15px;padding:6px 12px;border-radius:999px}
+.sk-nav a:hover,.sk-nav a.cur{color:#fff!important;background:#ffffff1f}
+.sk-tel{flex:none;background:var(--sk-acc);color:#fff!important;text-decoration:none;border-radius:999px;padding:6px 16px;font-family:var(--sk-num);font-weight:600;font-size:15px}
+
+/* 主視覺：深藍底、左字右圖、下緣波浪 */
+.sk .hero{background:var(--sk-navy)!important;padding:34px 0 58px!important;position:relative;margin:0 0 6px}
+.sk .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:36px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path d='M0 30 Q90 0 180 30 T360 30 T540 30 T720 30 T900 30 T1080 30 T1260 30 T1440 30 V60 H0Z' fill='%23f7f1e8'/></svg>") 0 0/100% 100% no-repeat;pointer-events:none}
+.sk .hero .card{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;overflow:visible!important;transform:none!important}
+.sk .hero .card>*{min-width:0}
+.sk .hero .bwrap,.sk .hero .card>picture,.sk .hero .card>img{order:2;position:relative}
+.sk .hero img.banner{border:0!important;border-radius:32px;display:block;width:100%;height:auto;box-shadow:0 0 0 5px #ffffff1f}
+.sk .hero .txt{order:1;text-align:left!important;color:#fff;padding:0!important;background:transparent!important}
+.sk .hero h1{color:#fff!important;font-family:var(--sk-head);font-weight:400;font-size:clamp(28px,3.8vw,44px)!important;line-height:1.25;margin:6px 0 10px;text-wrap:balance;transform:none!important}
+.sk .hero h1 em{display:block;font-style:normal;background:none!important;color:#f0b697;font-size:.5em;margin-top:8px;letter-spacing:.04em}
+.sk .hero .txt p{color:var(--sk-navy2)!important}
+.sk .badge{background:transparent!important;border:0!important;color:#f0b697!important;padding:0!important;letter-spacing:.18em;font-size:13px!important;font-weight:500!important;box-shadow:none!important}
+.sk .hero .idbox{background:#ffffff14!important;border:0!important;box-shadow:none!important;border-radius:18px!important;color:#fff!important;padding:12px 16px!important;margin-top:16px;text-align:left}
+.sk .hero .idbox b{color:#fff!important;font-family:var(--sk-head);font-weight:400;font-size:17px!important}.sk .hero .idbox b br{display:none}.sk .hero .idbox span{color:var(--sk-navy2)!important;font-size:13px!important}
+
+/* 按鈕 */
+.sk .btn,.sk .nbtn,.sk .ownbtn,.sk #budget-guide .go{border:0!important;box-shadow:0 4px 0 var(--sk-acc-d)!important;border-radius:999px!important;background:var(--sk-acc)!important;color:#fff!important;font-family:var(--sk-head);font-weight:400!important;letter-spacing:.06em;padding:12px 26px!important;font-size:16px!important;text-decoration:none;transform:none!important}
+.sk .btn.line,.sk .nbtn.b{background:var(--sk-teal)!important;box-shadow:0 4px 0 var(--sk-teal-d)!important}
+.sk .btn:active,.sk .nbtn:active{transform:translateY(2px)!important}
+.sk .ownbtn{display:inline-block;margin-top:14px}
+
+/* 段落標題：星星＋圓體 */
+.sk h2{display:flex!important;align-items:center;gap:10px;background:none!important;border:0!important;box-shadow:none!important;color:var(--sk-fg)!important;padding:0!important;font-family:var(--sk-head);font-weight:400!important;font-size:24px!important;transform:none!important;margin:0 0 16px!important;text-align:left}
+.sk h2::before{content:"";width:20px;height:20px;flex:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1l3 7.5L23 9l-6 5.2L18.8 22 12 18l-6.8 4L7 14.2 1 9l8-.5z' fill='%23d9825b'/></svg>") center/contain no-repeat}
+.sk section{padding:28px 0 8px}
+
+/* 大數字卡＋特色卡：拿掉卡通圖示、改柔和色塊 */
+.sk .num,.sk .tile,.sk .step{border:0!important;box-shadow:none!important;border-radius:24px!important}
+.sk .num img,.sk .tile img,.sk .step img,.sk .card2 .row>img{display:none!important}
+.sk .num{padding:18px 16px!important;text-align:left!important}
+.sk .num b{font-family:var(--sk-num);font-weight:600;color:var(--sk-navy);font-size:30px!important}
+.sk .num span,.sk .tile span{color:var(--sk-mute)}
+.sk .c1{background:var(--sk-sky)!important}.sk .c2{background:var(--sk-sage)!important}.sk .c3{background:var(--sk-peach)!important}.sk .c4{background:var(--sk-butter)!important}.sk .c5{background:var(--sk-lav)!important}.sk .c6{background:var(--sk-peach)!important}
+.sk .tile{background:#fff!important;box-shadow:0 4px 0 var(--sk-line)!important;padding:14px 18px!important}
+.sk p.lead{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;color:var(--sk-fg)}
+.sk .note{color:var(--sk-mute)!important;font-size:14px!important}
+
+/* 表格、收合、地圖 */
+.sk .scroll{border:0!important;box-shadow:0 4px 0 var(--sk-line)!important;border-radius:22px!important;background:#fff!important}
+.sk th{background:var(--sk-navy)!important;color:#fff!important;border:0!important;font-weight:500}
+.sk td{border-bottom:1px solid #f1e6d6!important;font-variant-numeric:tabular-nums}
+.sk details{border:0!important;box-shadow:0 3px 0 var(--sk-line)!important;border-radius:18px!important;background:#fff!important}
+.sk summary{font-family:var(--sk-head);font-weight:400}
+.sk .map,.sk .bigmap{border:0!important;box-shadow:0 4px 0 var(--sk-line)!important;border-radius:24px!important}
+.sk .crumb{font-size:14px;color:var(--sk-mute)}
+
+/* 社區卡、主題卡、清單 */
+.sk .card2,.sk .vcard,.sk .near a{border:0!important;box-shadow:0 4px 0 var(--sk-line)!important;border-radius:20px!important;background:#fff!important;color:var(--sk-fg)!important;text-decoration:none}
+.sk .card2 b,.sk .near a b{font-family:var(--sk-head);font-weight:400;font-size:17px;color:var(--sk-navy)}
+.sk .grid>.card2:nth-child(3n+1){background:#fff!important}
+.sk .chip{border:0!important;box-shadow:0 3px 0 var(--sk-line)!important;border-radius:999px!important;background:#fff!important;color:var(--sk-fg)!important}
+.sk .chip.on,.sk .chip[aria-pressed="true"]{background:var(--sk-teal)!important;color:#fff!important}
+.sk .dh{background:var(--sk-navy)!important;color:#fff!important;border:0!important;border-radius:22px!important;box-shadow:none!important}
+.sk .dh .dn{color:#fff!important;font-family:var(--sk-head);font-weight:400}.sk .dh a{color:#f0b697!important}.sk .dh .dhs,.sk .dh small{color:var(--sk-navy2)!important}
+.sk .dh .hl{background:#ffffff14!important;border:0!important;color:#fff!important;border-radius:999px}
+.sk input[type=search],.sk input[type=text],.sk select,.sk textarea{border:2px solid var(--sk-line)!important;border-radius:16px!important;box-shadow:none!important;background:#fff!important}
+.sk #budget-guide .gbox,.sk #mylist .mlbox,.sk .gbox{border:0!important;box-shadow:0 4px 0 var(--sk-line)!important;border-radius:28px!important;background:#fff!important}
+.sk .nlist li{border:0!important;box-shadow:0 3px 0 var(--sk-line)!important;border-radius:18px!important}
+.sk .nlist a{color:var(--sk-navy)!important}
+
+/* 結尾聯絡區：深藍＋吉祥物 */
+.sk .cta{background:var(--sk-navy)!important;border:0!important;box-shadow:none!important;border-radius:32px!important;color:#fff!important;text-align:left!important;position:relative;padding:30px 190px 30px 30px!important;transform:none!important}
+.sk .cta h2,.sk .cta p,.sk .cta li{color:#fff!important}.sk .cta a:not(.btn){color:#f0b697!important}
+.sk-mascot{position:absolute;right:26px;bottom:18px;width:140px;height:auto;pointer-events:none}
+.sk footer{background:#fff;text-align:left!important;color:var(--sk-mute)!important}
+.sk .mbar{background:var(--sk-navy)!important;border:0!important;box-shadow:none!important}
+.sk .mbar a{border:0!important;box-shadow:none!important;border-radius:999px!important;background:var(--sk-acc)!important;color:#fff!important;font-family:var(--sk-head);font-weight:400!important}
+.sk .mbar a:nth-child(2){background:var(--sk-teal)!important}.sk .mbar a:nth-child(3){background:#f0b697!important;color:var(--sk-navy)!important}
+
+/* 展開按鈕 */
+.sk .sk-more{grid-column:1/-1;justify-self:start;margin:6px 0 4px;background:#fff;border:2px solid var(--sk-teal);color:var(--sk-teal);border-radius:999px;padding:9px 20px;font:15px var(--sk-head);cursor:pointer}
+.sk .sk-more:hover{background:var(--sk-teal);color:#fff}
+.sk :focus-visible{outline:3px solid var(--sk-acc);outline-offset:2px}
+
+@media (max-width:760px){
+  .sk .hero .card{grid-template-columns:1fr;gap:20px}.sk .hero .bwrap,.sk .hero .card>picture,.sk .hero .card>img{order:0}
+  .sk .cta{padding:24px 22px 150px!important}.sk-mascot{right:auto;left:22px;bottom:14px;width:110px}
+  .sk-top .in{flex-wrap:wrap;gap:8px 12px}.sk-nav{order:3;width:100%;margin-left:0}.sk-tel{margin-left:auto}
+  .sk h2{font-size:21px!important}
+}
+@media (prefers-reduced-motion:reduce){.sk *{transition:none!important}}

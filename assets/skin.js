@@ -1,0 +1,44 @@
+/* 12/18 新版外觀：把很長的內容先收起來（成交表只露 6 筆、主題卡只露 9 個、首頁每區只露 6 個社區），客人想看再點開。
+   內容都還在網頁裡（搜尋引擎照樣看得到），只是預設收起來。 */
+(function () {
+  function mk(txt, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'sk-more'; b.textContent = txt; b.addEventListener('click', function () { fn(); b.remove(); }); return b; }
+  // 目前所在頁的選單反白
+  var p = location.pathname;
+  document.querySelectorAll('.sk-nav a').forEach(function (a) { var h = a.getAttribute('href'); if ((h === '/' && p === '/') || (h !== '/' && p.indexOf(h) === 0)) a.classList.add('cur'); });
+  // 1) 成交表：超過 8 筆只露 6 筆
+  document.querySelectorAll('.scroll table').forEach(function (t) {
+    var rows = [].slice.call(t.querySelectorAll('tr')).filter(function (r) { return !r.querySelector('th'); });
+    if (rows.length <= 8) return;
+    rows.slice(6).forEach(function (r) { r.classList.add('sk-h'); });
+    var box = t.closest('.scroll'); box.parentNode.insertBefore(mk('看全部 ' + rows.length + ' 筆成交 ▾', function () { rows.forEach(function (r) { r.classList.remove('sk-h'); }); }), box.nextSibling);
+  });
+  // 2) 主題頁卡片：超過 12 個只露 9 個
+  document.querySelectorAll('.grid').forEach(function (g) {
+    if (g.id === 'clist') return;
+    var cs = [].slice.call(g.children).filter(function (c) { return c.classList.contains('card2'); });
+    if (cs.length <= 12) return;
+    cs.slice(9).forEach(function (c) { c.classList.add('sk-h'); });
+    g.appendChild(mk('看更多（還有 ' + (cs.length - 9) + ' 個）▾', function () { cs.forEach(function (c) { c.classList.remove('sk-h'); }); }));
+  });
+  // 3) 首頁社區清單：每區只露 6 個；一用搜尋或區域按鈕就全部打開
+  var cl = document.getElementById('clist');
+  if (cl) {
+    var groups = [], cur = null;
+    [].slice.call(cl.children).forEach(function (el) {
+      if (el.classList.contains('dh')) { cur = { h: el, cards: [] }; groups.push(cur); }
+      else if (el.classList.contains('card2') && cur) cur.cards.push(el);
+    });
+    var btns = [];
+    groups.forEach(function (gp) {
+      if (gp.cards.length <= 8) return;
+      gp.cards.slice(6).forEach(function (c) { c.classList.add('sk-h'); });
+      var name = (gp.h.getAttribute('data-dh') || '本區');
+      var b = mk('看' + name + '全部 ' + gp.cards.length + ' 個社區 ▾', function () { gp.cards.forEach(function (c) { c.classList.remove('sk-h'); }); });
+      gp.cards[gp.cards.length - 1].after(b); btns.push(b);
+    });
+    var opened = false;
+    function openAll() { if (opened) return; opened = true; cl.querySelectorAll('.sk-h').forEach(function (c) { c.classList.remove('sk-h'); }); btns.forEach(function (b) { b.remove(); }); }
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.chip')) openAll(); }, true);
+    document.addEventListener('input', function (e) { if (e.target.tagName === 'INPUT') openAll(); }, true);
+  }
+})();
