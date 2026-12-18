@@ -5,6 +5,9 @@
   // 目前所在頁的選單反白
   var p = location.pathname;
   document.querySelectorAll('.sk-nav a').forEach(function (a) { var h = a.getAttribute('href'); if ((h === '/' && p === '/') || (h !== '/' && p.indexOf(h) === 0)) a.classList.add('cur'); });
+  // 社區頁、主題頁等不在選單上的頁，歸在「高雄房價」底下反白（老闆 12/19：要看得出現在在哪個項目）
+  if (!document.querySelector('.sk-nav a.cur')) { var gp = document.querySelector('.sk-nav a[href="/kaohsiung-price/"]'); if (gp) gp.classList.add('cur'); }
+  document.querySelectorAll('.sk-nav a.cur').forEach(function (a) { a.setAttribute('aria-current', 'page'); });
   // 1) 成交表：超過 8 筆只露 6 筆
   document.querySelectorAll('.scroll table').forEach(function (t) {
     var rows = [].slice.call(t.querySelectorAll('tr')).filter(function (r) { return !r.querySelector('th'); });
@@ -16,7 +19,7 @@
   document.querySelectorAll('.grid').forEach(function (g) {
     if (g.id === 'clist') return;
     var cs = [].slice.call(g.children).filter(function (c) { return c.classList.contains('card2'); });
-    if (cs.length <= 12) return;
+    if (cs.length <= 1e9) return; // 12/19 老闆：主題卡全部直接列出，不收起來
     cs.slice(9).forEach(function (c) { c.classList.add('sk-h'); });
     g.appendChild(mk('看更多（還有 ' + (cs.length - 9) + ' 個）▾', function () { cs.forEach(function (c) { c.classList.remove('sk-h'); }); }));
   });
