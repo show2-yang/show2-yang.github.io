@@ -19,7 +19,9 @@ body.sk{background:var(--sk-bg)!important;color:var(--sk-fg)!important;font-fami
 .sk-tel{flex:none;background:var(--sk-acc);color:#fff!important;text-decoration:none;border-radius:999px;padding:6px 16px;font-family:var(--sk-num);font-weight:600;font-size:15px}
 
 /* 主視覺：深藍底、左字右圖、下緣波浪 */
-.sk .hero{background:var(--sk-navy)!important;padding:34px 0 58px!important;position:relative;margin:0 0 6px}
+.sk{overflow-x:clip}
+/* 12/19 老闆：深藍頂部區塊左右被切到→改成貼齊螢幕左右（滿版），內容仍照原本寬度，字不再貼著藍框邊 */
+.sk .hero{background:var(--sk-navy)!important;padding:34px calc(50vw - 50%) 58px!important;position:relative;margin:0 calc(50% - 50vw) 6px!important}
 .sk .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:36px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path d='M0 30 Q90 0 180 30 T360 30 T540 30 T720 30 T900 30 T1080 30 T1260 30 T1440 30 V60 H0Z' fill='%23f7f1e8'/></svg>") 0 0/100% 100% no-repeat;pointer-events:none}
 .sk .hero .card{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;overflow:visible!important;transform:none!important}
 .sk .hero .card>*{min-width:0}
