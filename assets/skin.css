@@ -99,3 +99,6 @@ body.sk{background:var(--sk-bg)!important;color:var(--sk-fg)!important;font-fami
   .sk h2{font-size:21px!important}
 }
 @media (prefers-reduced-motion:reduce){.sk *{transition:none!important}}
+
+/* 12/18 社區卡片：該區插圖小圖要顯示（其他裝飾小圖示照舊隱藏） */
+.sk .card2 .row>img.at{display:block!important;flex:0 0 64px;width:64px;height:64px;border-radius:14px;object-fit:cover;margin-right:12px}
