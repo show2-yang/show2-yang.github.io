@@ -1,4 +1,4 @@
-/* 12/18 新版外觀：把很長的內容先收起來（成交表只露 6 筆、主題卡只露 9 個、首頁每區只露 6 個社區），客人想看再點開。
+/* 12/18 新版外觀：把很長的內容先收起來（成交表只露 6 筆、主題卡只露 9 個、首頁每區只露 5 個社區），客人想看再點開。
    內容都還在網頁裡（搜尋引擎照樣看得到），只是預設收起來。 */
 (function () {
   function mk(txt, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'sk-more'; b.textContent = txt; b.addEventListener('click', function () { fn(); b.remove(); }); return b; }
@@ -27,7 +27,7 @@
     cs.slice(9).forEach(function (c) { c.classList.add('sk-h'); });
     g.appendChild(mk('看更多（還有 ' + (cs.length - 9) + ' 個）▾', function () { cs.forEach(function (c) { c.classList.remove('sk-h'); }); }));
   });
-  // 3) 首頁社區清單：每區只露 6 個；一用搜尋或區域按鈕就全部打開
+  // 3) 首頁社區清單：每區只露 5 個；搜尋或選某一區才全部打開，按回「全部」再收起
   var cl = document.getElementById('clist');
   if (cl) {
     var groups = [], cur = null;
@@ -37,15 +37,23 @@
     });
     var btns = [];
     groups.forEach(function (gp) {
-      if (gp.cards.length <= 8) return;
-      gp.cards.slice(6).forEach(function (c) { c.classList.add('sk-h'); });
+      if (gp.cards.length <= 5) return;
+      gp.cards.slice(5).forEach(function (c) { c.classList.add('sk-h'); });
       var name = (gp.h.getAttribute('data-dh') || '本區');
-      var b = mk('看' + name + '全部 ' + gp.cards.length + ' 個社區 ▾', function () { gp.cards.forEach(function (c) { c.classList.remove('sk-h'); }); });
-      gp.cards[gp.cards.length - 1].after(b); btns.push(b);
+      var rest = gp.cards.slice(5);
+      var b = mk('看' + name + '全部 ' + gp.cards.length + ' 個社區 ▾', function () { rest.forEach(function (c) { c.classList.remove('sk-h'); }); });
+      gp.cards[gp.cards.length - 1].after(b); btns.push({ b: b, rest: rest });
     });
-    var opened = false;
-    function openAll() { if (opened) return; opened = true; cl.querySelectorAll('.sk-h').forEach(function (c) { c.classList.remove('sk-h'); }); btns.forEach(function (b) { b.remove(); }); }
-    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.chip')) openAll(); }, true);
-    document.addEventListener('input', function (e) { if (e.target.tagName === 'INPUT') openAll(); }, true);
+    var q = document.getElementById('q');
+    function sync() {
+      var on = document.querySelector('.chip.on');
+      var open = !!((q && q.value.trim()) || (on && on.getAttribute('data-f')));
+      btns.forEach(function (x) {
+        x.rest.forEach(function (c) { c.classList.toggle('sk-h', !open); });
+        if (open) x.b.remove(); else x.rest[x.rest.length - 1].after(x.b);
+      });
+    }
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.chip')) sync(); });
+    if (q) q.addEventListener('input', sync);
   }
 })();
