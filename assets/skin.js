@@ -59,3 +59,15 @@
     if (dsel) dsel.addEventListener('change', sync);
   }
 })();
+
+// 12/20 老闆：原版與活力版吉祥物交替出現
+(function () {
+  var s = [].reduce.call(location.pathname, function (a, c) { return a + c.charCodeAt(0); }, 0);
+  function alt(sel, off) {
+    [].forEach.call(document.querySelectorAll(sel), function (el, i) { if ((s + off + i) % 2) el.classList.add('m2'); });
+  }
+  alt('.sk h2', 0); alt('.sk .dh .dn', 1); alt('.sk .sk-brand', 0); alt('.sk footer .wrap', 1);
+  [].forEach.call(document.querySelectorAll('img.sk-mascot'), function (im, i) {
+    if ((s + i) % 2 === 0) { im.src = im.getAttribute('src').replace('mascot.webp', 'mascot2.webp'); im.width = 334; }
+  });
+})();

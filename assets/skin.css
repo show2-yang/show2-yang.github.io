@@ -159,3 +159,6 @@ body.sk{background:var(--sk-bg)!important;color:var(--sk-fg)!important;font-fami
 .sk .dh .dn::after{content:"";display:inline-block;width:46px;height:46px;margin-left:8px;vertical-align:middle;background:url(/assets/mascot-s.webp) center/contain no-repeat}
 .sk footer .wrap::before{content:"";display:block;width:84px;height:84px;margin:0 auto 6px;background:url(/assets/mascot-s.webp) center/contain no-repeat}
 .sk .dh .hl{padding:3px 16px!important;margin:2px 0}
+
+/* 12/20 老闆：兩款吉祥物交替出現 */
+.sk h2.m2::before,.sk .dh .dn.m2::after,.sk .sk-brand.m2::before,.sk footer .wrap.m2::before{background-image:url(/assets/mascot2-s.webp)!important}
