@@ -104,3 +104,46 @@ body.sk{background:var(--sk-bg)!important;color:var(--sk-fg)!important;font-fami
 
 /* 12/18 社區卡片：該區插圖小圖要顯示（其他裝飾小圖示照舊隱藏） */
 .sk .card2 .row>img.at{display:block!important;flex:0 0 64px;width:64px;height:64px;border-radius:14px;object-fit:cover;margin-right:12px}
+
+/* ===== 12/19 老闆：全站顏色太淡、看不出哪裡可以按、哪裡是重點 → 加深對比 ===== */
+:root{--sk-line:#d9c6a8;--sk-peach:#f9d9c4;--sk-sage:#d3e6cf;--sk-sky:#cfe0f1;--sk-butter:#f8e3a6;--sk-lav:#ddd3f0;--sk-link:#0a5a84}
+.sk a{color:var(--sk-link);text-decoration-thickness:2px;text-underline-offset:3px}
+.sk h2{color:var(--sk-navy)!important;font-size:26px!important}
+.sk p.lead{font-size:17px}
+/* 可以點的卡片：白底＋深色外框＋立體陰影＋右側箭頭，滑過會浮起來 */
+.sk .card2,.sk .near a,.sk .vcard{border:2px solid #2b3d57!important;box-shadow:0 5px 0 #2b3d57!important;position:relative;transition:transform .12s,box-shadow .12s}
+.sk .card2:not(:has(img.ph)),.sk .near a{padding-right:38px!important}
+.sk .card2::after,.sk .near a::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:28px;font-weight:700;color:var(--sk-acc);line-height:1}
+.sk .card2:has(img.ph)::after{top:auto;bottom:10px;transform:none}
+.sk .card2:hover,.sk .near a:hover,.sk .vcard:hover{transform:translateY(-3px);box-shadow:0 8px 0 #2b3d57!important}
+.sk .card2 b,.sk .near a b{color:var(--sk-navy);font-size:18px}
+/* 選擇鈕（區域、篩選）：外框加深，選到的變實心 */
+.sk .chip{border:2px solid #2b3d57!important;box-shadow:0 3px 0 #2b3d57!important;color:var(--sk-navy)!important;font-weight:600}
+.sk .chip.on,.sk .chip[aria-pressed="true"]{background:var(--sk-navy)!important;color:#fff!important}
+/* 表格、常見問題、成交表：外框加深 */
+.sk .scroll,.sk details,.sk .tile,.sk .map,.sk .bigmap{border:2px solid #2b3d57!important;box-shadow:0 4px 0 #2b3d57!important}
+.sk summary{color:var(--sk-navy);font-size:17px}
+.sk summary::marker{color:var(--sk-acc)}
+/* 大數字（重點數字）：加深底色＋左邊色條 */
+.sk .num{border-left:8px solid var(--sk-acc)!important}
+.sk .num b{color:#0d1b2e;font-size:32px!important}
+.sk .note{color:#5b5550!important}
+/* 搜尋框 */
+.sk input[type=search],.sk input[type=text],.sk select,.sk textarea{border:2px solid #2b3d57!important}
+/* 「看更多」按鈕 */
+.sk .sk-more{background:var(--sk-navy)!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:10px 22px!important;font-weight:600;box-shadow:0 4px 0 #0a1626!important;cursor:pointer}
+/* 資訊格（社區特色、大數字）不能點 → 不給外框陰影，改淡色底，跟「可以點的白底黑框卡片」分得出來 */
+.sk .tile{border:0!important;box-shadow:none!important;background:var(--sk-sky)!important}
+.sk .grid>.tile:nth-child(4n+2),.sk .tile.c2{background:var(--sk-sage)!important}.sk .grid>.tile:nth-child(4n+3),.sk .tile.c3{background:var(--sk-peach)!important}.sk .grid>.tile:nth-child(4n),.sk .tile.c4{background:var(--sk-butter)!important}
+.sk .tile b{color:var(--sk-navy)}
+.sk .tgl{color:#a8461c!important}
+/* 12/19 小美審稿必改：①②卡片分主次、價格變重點 ③箭頭加大 ⑤頂部身分框不像按鈕 */
+.sk .card2,.sk .near a{font-size:14px!important;color:#4a5568!important;line-height:1.6}
+.sk .card2 b,.sk .near a b{font-family:var(--sk-head)!important;font-weight:700!important;font-size:17px!important;color:#1b2a4a!important}
+.sk .sk-price{display:inline-block;font-weight:800;font-size:18px;color:#c2541c;font-family:var(--sk-num);margin-top:2px}
+.sk .card2::after,.sk .near a::after{content:"›";width:28px;height:28px;border-radius:50%;background:#e0662a;color:#fff;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1;padding-bottom:3px;box-sizing:border-box;transition:transform .12s}
+.sk .card2:hover::after,.sk .near a:hover::after{transform:translateY(-50%) translateX(3px)}
+.sk .card2:has(img.ph):hover::after{transform:translateX(3px)}
+.sk .card2:not(:has(img.ph)),.sk .near a{padding-right:50px!important}
+.sk .hero .idbox{background:none!important;border-radius:0!important;border-left:3px solid #e0662a!important;padding:4px 0 4px 14px!important}
+.sk .sk-price{white-space:nowrap}.sk .sk-pk{font-size:12px;color:#6b7280;white-space:nowrap;margin-left:2px}
