@@ -8,6 +8,10 @@
   // 社區頁、主題頁等不在選單上的頁，歸在「高雄房價」底下反白（老闆 12/19：要看得出現在在哪個項目）
   if (!document.querySelector('.sk-nav a.cur')) { var gp = document.querySelector('.sk-nav a[href="/kaohsiung-price/"]'); if (gp) gp.classList.add('cur'); }
   document.querySelectorAll('.sk-nav a.cur').forEach(function (a) { a.setAttribute('aria-current', 'page'); });
+  // 12/19 小美審稿：卡片上的「約 XX 萬/坪」變成重點（加粗、橘色、較大）
+  document.querySelectorAll('.card2, .near a').forEach(function (c) {
+    c.innerHTML = c.innerHTML.replace(/(約\s*[\d,.]+\s*萬\/坪)(（含車位）)?/, function (m, a, b) { return '<strong class="sk-price">' + a + '</strong>' + (b ? '<small class="sk-pk">' + b + '</small>' : ''); });
+  });
   // 1) 成交表：超過 8 筆只露 6 筆
   document.querySelectorAll('.scroll table').forEach(function (t) {
     var rows = [].slice.call(t.querySelectorAll('tr')).filter(function (r) { return !r.querySelector('th'); });
@@ -42,6 +46,6 @@
     var opened = false;
     function openAll() { if (opened) return; opened = true; cl.querySelectorAll('.sk-h').forEach(function (c) { c.classList.remove('sk-h'); }); btns.forEach(function (b) { b.remove(); }); }
     document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.chip')) openAll(); }, true);
-    document.addEventListener('input', function (e) { if (e.target.tagName === 'INPUT' && e.target.id === 'q') openAll(); }, true);
+    document.addEventListener('input', function (e) { if (e.target.tagName === 'INPUT') openAll(); }, true);
   }
 })();
