@@ -150,3 +150,5 @@ body.sk{background:var(--sk-bg)!important;color:var(--sk-fg)!important;font-fami
 
 /* 12/19 老闆：沒有圖的卡片文字不可貼邊 */
 .sk .card2:not(:has(.row)){padding:14px 50px 14px 18px!important}
+/* 12/19 老闆：大樓名稱大一點 */
+.sk .card2 b,.sk .near a b{font-size:21px!important;line-height:1.35}
