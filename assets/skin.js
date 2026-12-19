@@ -28,7 +28,8 @@
     g.appendChild(mk('看更多（還有 ' + (cs.length - 9) + ' 個）▾', function () { cs.forEach(function (c) { c.classList.remove('sk-h'); }); }));
   });
   // 3) 首頁社區清單：每區只露 5 個；搜尋或選某一區才全部打開，按回「全部」再收起
-  var cl = document.getElementById('clist');
+  var cl = document.getElementById('clist') || document.getElementById('cardgrid');
+  var dsel = document.getElementById('dsel');
   if (cl) {
     var groups = [], cur = null;
     [].slice.call(cl.children).forEach(function (el) {
@@ -44,10 +45,10 @@
       var b = mk('看' + name + '全部 ' + gp.cards.length + ' 個社區 ▾', function () { rest.forEach(function (c) { c.classList.remove('sk-h'); }); });
       gp.cards[gp.cards.length - 1].after(b); btns.push({ b: b, rest: rest });
     });
-    var q = document.getElementById('q');
+    var q = document.getElementById('q') || document.getElementById('dq');
     function sync() {
       var on = document.querySelector('.chip.on');
-      var open = !!((q && q.value.trim()) || (on && on.getAttribute('data-f')));
+      var open = !!((q && q.value.trim()) || (on && on.getAttribute('data-f')) || (dsel && dsel.value !== 'all' && dsel.value !== '7'));
       btns.forEach(function (x) {
         x.rest.forEach(function (c) { c.classList.toggle('sk-h', !open); });
         if (open) x.b.remove(); else x.rest[x.rest.length - 1].after(x.b);
@@ -55,5 +56,6 @@
     }
     document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.chip')) sync(); });
     if (q) q.addEventListener('input', sync);
+    if (dsel) dsel.addEventListener('change', sync);
   }
 })();
