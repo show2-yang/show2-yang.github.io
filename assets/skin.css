@@ -152,3 +152,9 @@ body.sk{background:var(--sk-bg)!important;color:var(--sk-fg)!important;font-fami
 .sk .card2:not(:has(.row)){padding:14px 50px 14px 18px!important}
 /* 12/19 老闆：大樓名稱大一點 */
 .sk .card2 b,.sk .near a b{font-size:21px!important;line-height:1.35}
+/* 12/19 老闆：吉祥物到處出現（只放空白處，不蓋資料） */
+.sk h2::before{width:38px!important;height:38px!important;background:url(/assets/mascot-s.webp) center/contain no-repeat!important}
+.sk .sk-brand{position:relative;padding-left:46px}
+.sk .sk-brand::before{content:"";position:absolute;left:0;top:50%;width:40px;height:40px;transform:translateY(-50%);background:url(/assets/mascot-s.webp) center/contain no-repeat}
+.sk .dh .dn::after{content:"";display:inline-block;width:46px;height:46px;margin-left:8px;vertical-align:middle;background:url(/assets/mascot-s.webp) center/contain no-repeat}
+.sk footer .wrap::before{content:"";display:block;width:84px;height:84px;margin:0 auto 6px;background:url(/assets/mascot-s.webp) center/contain no-repeat}
