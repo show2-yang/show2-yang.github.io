@@ -158,3 +158,4 @@ body.sk{background:var(--sk-bg)!important;color:var(--sk-fg)!important;font-fami
 .sk .sk-brand::before{content:"";position:absolute;left:0;top:50%;width:40px;height:40px;transform:translateY(-50%);background:url(/assets/mascot-s.webp) center/contain no-repeat}
 .sk .dh .dn::after{content:"";display:inline-block;width:46px;height:46px;margin-left:8px;vertical-align:middle;background:url(/assets/mascot-s.webp) center/contain no-repeat}
 .sk footer .wrap::before{content:"";display:block;width:84px;height:84px;margin:0 auto 6px;background:url(/assets/mascot-s.webp) center/contain no-repeat}
+.sk .dh .hl{padding:3px 16px!important;margin:2px 0}
