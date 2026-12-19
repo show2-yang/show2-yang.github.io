@@ -42,6 +42,6 @@
     var opened = false;
     function openAll() { if (opened) return; opened = true; cl.querySelectorAll('.sk-h').forEach(function (c) { c.classList.remove('sk-h'); }); btns.forEach(function (b) { b.remove(); }); }
     document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.chip')) openAll(); }, true);
-    document.addEventListener('input', function (e) { if (e.target.tagName === 'INPUT') openAll(); }, true);
+    document.addEventListener('input', function (e) { if (e.target.tagName === 'INPUT' && e.target.id === 'q') openAll(); }, true);
   }
 })();
