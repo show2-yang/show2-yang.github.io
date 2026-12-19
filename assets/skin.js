@@ -71,3 +71,15 @@
     if ((s + i) % 2 === 0) { im.src = im.getAttribute('src').replace('mascot.webp', 'mascot2.webp'); im.width = 334; }
   });
 })();
+
+// 12/20 老闆：加 LINE 官方帳號好友（首頁放主視覺下方，其他頁放頁尾前）
+(function () {
+  var u = 'https://line.me/R/ti/p/@731lfbda';
+  var d = document.createElement('a');
+  d.className = 'sk-oa'; d.href = u; d.target = '_blank'; d.rel = 'noopener';
+  d.innerHTML = '<span class="sk-oa-i">LINE</span><span class="sk-oa-t"><b>加入官方帳號好友</b><small>新物件、社區行情、降價消息第一時間通知您</small></span><span class="sk-oa-b">加好友 ›</span>';
+  var hero = document.querySelector('.hero');
+  if (location.pathname === '/' && hero) { hero.after(d); return; }
+  var f = document.querySelector('footer');
+  if (f) f.before(d);
+})();
