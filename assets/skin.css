@@ -147,3 +147,6 @@ body.sk{background:var(--sk-bg)!important;color:var(--sk-fg)!important;font-fami
 .sk .card2:not(:has(img.ph)),.sk .near a{padding-right:50px!important}
 .sk .hero .idbox{background:none!important;border-radius:0!important;border-left:3px solid #e0662a!important;padding:4px 0 4px 14px!important}
 .sk .sk-price{white-space:nowrap}.sk .sk-pk{font-size:12px;color:#6b7280;white-space:nowrap;margin-left:2px}
+
+/* 12/19 老闆：沒有圖的卡片文字不可貼邊 */
+.sk .card2:not(:has(.row)){padding:14px 50px 14px 18px!important}
