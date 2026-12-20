@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BE58⭐我是專員｜左營高鐵近榮總三房+機上車位｜改造前後比一比</title>
+<meta name="robots" content="noindex,follow">
+<meta property="og:title" content="左右拉一下，看它變成什麼樣子">
+<meta property="og:description" content="BE58⭐我是專員｜左營高鐵近榮總三房+機上車位">
+<meta property="og:image" content="https://show2-yang.github.io/listings/renovate/BE58/cover.jpg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft JhengHei",sans-serif;background:#f7f4ef;color:#2b2b2b;padding:14px 12px 24px}
+main{max-width:860px;margin:0 auto;text-align:center}
+h1{font-size:clamp(20px,5.5vw,32px);margin-bottom:4px}
+p{font-size:15px;color:#6b6258;margin-bottom:10px}
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
+button{font:inherit;font-size:15px;padding:8px 16px;border:2px solid #b07a3c;border-radius:999px;background:#fff;color:#b07a3c;cursor:pointer}
+button[aria-pressed="true"]{background:#b07a3c;color:#fff}
+.box{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:14px;box-shadow:0 8px 24px #0002;user-select:none;--p:50%}
+.box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.line{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 8px #0008;pointer-events:none}
+.knob{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 10px #0006}
+.tag{position:absolute;top:10px;padding:4px 12px;border-radius:999px;background:#000a;color:#fff;font-size:13px;pointer-events:none}
+.l{left:10px}.r{right:10px}
+input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+small{display:block;margin:8px 0 14px;font-size:13px;color:#6b6258}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cta a{padding:10px 20px;border-radius:999px;background:#243b5a;color:#fff;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>左右拉一下，看它變成什麼樣子</h1>
+<p>BE58⭐我是專員｜左營高鐵近榮總三房+機上車位</p>
+<div class="tabs"><button data-src="after1.jpg" data-before="before1.jpg" aria-pressed="true">客廳</button><button data-src="after2.jpg" data-before="before2.jpg" aria-pressed="false">餐廳</button><button data-src="after3.jpg" data-before="before3.jpg" aria-pressed="false">主臥</button><button data-src="after4.jpg" data-before="before4.jpg" aria-pressed="false">臥室</button><button data-src="after5.jpg" data-before="before5.jpg" aria-pressed="false">廚房</button></div>
+<div class="box">
+<img id="after" src="after1.jpg" alt="改造後模擬圖">
+<img class="before" id="before" src="before1.jpg" alt="現況照片">
+<div class="line"><div class="knob">⇆</div></div>
+<span class="tag l">現況</span><span class="tag r">改造後（AI 模擬）</span>
+<input type="range" min="0" max="100" value="50" aria-label="左右拉動比較現況與改造後">
+</div>
+<small>AI 改裝示意圖，實際以設計與施工為準</small>
+<div class="cta"><a href="https://line.me/ti/p/~0926292538" target="_blank" rel="noopener">LINE 問這間</a><a href="tel:+886926292538">打給楊竣翔 0926-292-538</a></div>
+</main>
+<script>
+var box=document.querySelector('.box'),after=document.getElementById('after');
+document.querySelector('input').addEventListener('input',function(e){box.style.setProperty('--p',e.target.value+'%')});
+var bs=[].slice.call(document.querySelectorAll('.tabs button'));
+bs.forEach(function(b){b.addEventListener('click',function(){after.src=b.dataset.src;document.getElementById('before').src=b.dataset.before;bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)})})});
+</script>
+</body>
+</html>
