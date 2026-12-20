@@ -70,6 +70,12 @@
   [].forEach.call(document.querySelectorAll('img.sk-mascot'), function (im, i) {
     if ((s + i) % 2 === 0) { im.src = im.getAttribute('src').replace('mascot.webp', 'mascot2.webp'); im.width = 334; }
   });
+  // 12/20 老闆：結尾聯絡區右邊很空，兩款吉祥物都放
+  [].forEach.call(document.querySelectorAll('.cta > img.sk-mascot'), function (im) {
+    var c = im.cloneNode(), u = im.getAttribute('src');
+    c.src = /mascot2\.webp/.test(u) ? u.replace('mascot2.webp', 'mascot.webp') : u.replace('mascot.webp', 'mascot2.webp');
+    c.classList.add('sk-mascot-b'); im.after(c); im.parentNode.classList.add('sk-two');
+  });
 })();
 
 // 12/20 老闆：加 LINE 官方帳號好友（首頁放主視覺下方，其他頁放頁尾前）
