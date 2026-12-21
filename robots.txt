@@ -32,3 +32,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://show2-yang.github.io/sitemap.xml
+Sitemap: https://show2-yang.github.io/sitemap-index.xml
