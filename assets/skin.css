@@ -210,6 +210,6 @@ body.sk{background:var(--sk-bg)!important;color:var(--sk-fg)!important;font-fami
 .sk h2.m2 .sk-stk{transform:rotate(-3deg)}
 .sk .cta.sk-two .sk-mascot-b.sk-ctast{width:170px;bottom:22px;transform:rotate(4deg)}
 @media (max-width:600px){
-  .sk h2 .sk-stk{height:62px;margin-top:-14px;margin-bottom:-10px}
-  .sk .cta.sk-two .sk-mascot-b.sk-ctast{width:130px}
+  .sk h2 .sk-stk{height:88px;margin-top:-26px;margin-bottom:-18px}
+  .sk .cta.sk-two .sk-mascot-b.sk-ctast{width:155px}
 }
