@@ -192,3 +192,13 @@ body.sk{background:var(--sk-bg)!important;color:var(--sk-fg)!important;font-fami
 /* 12/21 老闆：屋主估價大按鈕太空，收緊、兩行平均分配 */
 .sk .ownbtn{display:block;margin:8px 0 0!important;padding:11px 14px!important;font-size:17px!important;line-height:1.5!important;letter-spacing:0!important;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
 .sk h2{line-height:1.4}
+
+/* 12/23 竣翔 Q 版角色 */
+.sk-oa{position:relative}
+.sk-oa-jx{flex:none;width:auto;height:72px;margin:-14px 0 -14px -4px;pointer-events:none}
+.sk-404jx{display:flex;align-items:center;gap:14px;margin:0 0 8px}
+.sk-404jx img{width:auto;height:170px;flex:none}
+.sk-404jx span{background:#fff;color:#243b5a;font-weight:900;font-size:1.05rem;line-height:1.5;border-radius:18px;padding:10px 16px}
+.lc .sk-prrow{display:flex!important;align-items:center;justify-content:space-between}
+.lc .sk-prjx{width:auto!important;height:52px!important;aspect-ratio:auto!important;object-fit:contain!important;background:none!important;display:inline-block!important;margin:-6px 0 -10px 8px}
+@media(max-width:600px){.sk-oa-jx{display:none}.sk-404jx img{height:130px}}

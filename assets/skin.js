@@ -89,3 +89,29 @@
   var f = document.querySelector('footer');
   if (f) f.before(d);
 })();
+
+// 12/23 老闆同意：竣翔 Q 版角色（ChatGPT 生圖、去背）。只放空白處，不蓋照片與文字。
+(function () {
+  var V = '?v=20261223a';
+  // 1) 加 LINE 好友條：按鈕旁放揮手的竣翔
+  [].forEach.call(document.querySelectorAll('.sk-oa'), function (d) {
+    var im = document.createElement('img');
+    im.className = 'sk-oa-jx'; im.src = '/assets/jx-wave-s.webp' + V; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.width = 52; im.height = 80;
+    d.appendChild(im);
+  });
+  // 2) 找不到網頁（404）：竣翔指路帶回首頁
+  var h = document.querySelector('.cta h2');
+  if (h && h.textContent.trim() === '找不到這個網頁') {
+    var f = document.createElement('div');
+    f.className = 'sk-404jx';
+    f.innerHTML = '<img src="/assets/jx-point.webp' + V + '" alt="" aria-hidden="true" width="173" height="240"><span>這頁走丟了！<br>我帶您回首頁看房 👉</span>';
+    h.parentNode.insertBefore(f, h);
+  }
+  // 3) 我在賣的房子：每張物件卡的價錢那一行右邊放小竣翔（兩款交替）
+  [].forEach.call(document.querySelectorAll('.lc .pr'), function (p, i) {
+    var im = document.createElement('img');
+    im.className = 'sk-prjx'; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.loading = 'lazy';
+    im.src = '/assets/' + (i % 2 ? 'jx-point-s.webp' : 'jx-key-s.webp') + V; im.width = 36; im.height = 52;
+    p.classList.add('sk-prrow'); p.appendChild(im);
+  });
+})();
