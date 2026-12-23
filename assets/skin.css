@@ -213,3 +213,4 @@ body.sk{background:var(--sk-bg)!important;color:var(--sk-fg)!important;font-fami
   .sk h2 .sk-stk{height:88px;margin-top:-26px;margin-bottom:-18px}
   .sk .cta.sk-two .sk-mascot-b.sk-ctast{width:155px}
 }
+@media (min-width:761px){.sk .cta.sk-two{padding-right:420px!important}.sk .cta.sk-two .sk-mascot{right:22px}.sk .cta.sk-two .sk-mascot-b.sk-ctast{right:178px}}
