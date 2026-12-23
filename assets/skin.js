@@ -115,3 +115,38 @@
     p.classList.add('sk-prrow'); p.appendChild(im);
   });
 })();
+// 12/23 老闆同意（小搜＋小美方案）：竣翔 LINE 貼圖用在全站各區標題旁，貼圖的字要對上區塊內容。
+// 標題前的小房子拿掉（太小太多），小房子只留左上標誌、頁尾、結尾聯絡區。每張貼圖一頁只出現一次，一頁最多 7 張。
+(function () {
+  var V = '?v=20261223b';
+  var R = [
+    [/3 ?步驟|找適合/, 'jiaogeiwo'], [/影片/, 'video'], [/新聞/, 'goodnews'], [/主題/, 'recommend'],
+    [/小知識|流程|簽約|稅|貸款|房貸/, 'process'], [/生活圈|周邊|地圖|交通|捷運|輕軌/, 'life'],
+    [/常見問題|問答/, 'research'], [/整修|裝修|改裝|翻新/, 'reno'],
+    [/房型|格局|透天|預售/, 'types'], [/屋主|估價/, 'valuation'],
+    [/成交|行情|實價|價格|房價|單價|每坪/, 'analysis'], [/留言|聯絡|問我/, 'service'],
+    [/在賣|物件/, 'dreamhome'], [/其他社區|附近社區|同區/, 'buy'], [/學區|學校|社區介紹|基本資料|規模/, 'local']
+  ];
+  var used = {}, n = 0, MAX = location.pathname === '/' ? 12 : 7;
+  [].forEach.call(document.querySelectorAll('.sk h2'), function (h) {
+    if (n >= MAX || h.closest('.cta') || h.querySelector('img')) return;
+    var t = h.textContent;
+    for (var i = 0; i < R.length; i++) {
+      if (R[i][0].test(t) && !used[R[i][1]]) {
+        used[R[i][1]] = 1; n++;
+        var im = document.createElement('img');
+        im.className = 'sk-stk'; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.loading = 'lazy';
+        im.src = '/assets/st-' + R[i][1] + '.webp' + V;
+        h.classList.add('sk-st'); h.appendChild(im);
+        return;
+      }
+    }
+  });
+  // 結尾聯絡區：一隻小房子＋一張「交給竣翔最安心」
+  [].forEach.call(document.querySelectorAll('.cta .sk-mascot-b'), function (im) {
+    im.src = '/assets/st-anxin.webp' + V; im.removeAttribute('width'); im.classList.add('sk-ctast');
+  });
+  // 找不到網頁：竣翔「什麼？！」
+  var h4 = document.querySelector('.sk-404jx img');
+  if (h4) h4.src = '/assets/st-what.webp' + V;
+})();

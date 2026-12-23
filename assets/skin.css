@@ -202,3 +202,14 @@ body.sk{background:var(--sk-bg)!important;color:var(--sk-fg)!important;font-fami
 .lc .sk-prrow{display:flex!important;align-items:center;justify-content:space-between}
 .lc .sk-prjx{width:auto!important;height:52px!important;aspect-ratio:auto!important;object-fit:contain!important;background:none!important;display:inline-block!important;margin:-6px 0 -10px 8px}
 @media(max-width:600px){.sk-oa{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i t" "b jx";column-gap:12px;row-gap:6px}.sk-oa-i{grid-area:i;align-self:center}.sk-oa-t{grid-area:t}.sk-oa-b{grid-area:b;justify-self:start;align-self:center;grid-column:1 / 3;grid-row:2}.sk-oa-jx{grid-area:jx;justify-self:end;height:64px;margin:0 0 -8px}.sk-404jx img{height:130px}}
+/* 12/23 老闆同意（小搜＋小美）：標題前小房子改成橘色短條，標題旁改放竣翔貼圖；社區清單區名旁的小房子拿掉 */
+.sk h2::before,.sk h2.m2::before{content:""!important;width:8px!important;height:28px!important;border-radius:6px!important;background:#e8743b!important;flex:none}
+.sk .dh .dn::after,.sk .dh .dn.m2::after{display:none!important}
+.sk h2.sk-st{display:flex!important;align-items:center;gap:10px}
+.sk h2 .sk-stk{margin-left:auto;height:104px;width:auto;margin-top:-30px;margin-bottom:-16px;flex:none;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.12))}
+.sk h2.m2 .sk-stk{transform:rotate(-3deg)}
+.sk .cta.sk-two .sk-mascot-b.sk-ctast{width:170px;bottom:22px;transform:rotate(4deg)}
+@media (max-width:600px){
+  .sk h2 .sk-stk{height:62px;margin-top:-14px;margin-bottom:-10px}
+  .sk .cta.sk-two .sk-mascot-b.sk-ctast{width:130px}
+}
