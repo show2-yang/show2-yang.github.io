@@ -178,18 +178,7 @@
   [].forEach.call(document.querySelectorAll('.cta .sk-ctast'), function (im) {
     im.src = '/assets/st-fest' + best[1] + '.webp' + V; im.alt = '竣翔祝您' + best[2] + '快樂';
   });
-  // 12/26 老闆：新聞區「聽新聞／看全部新聞」按鈕那一排右邊空白也放節日貼圖
-  [].forEach.call(document.querySelectorAll('.nbtn'), function (b) {
-    var row = b.parentNode;
-    if (row.querySelector('.sk-festnb')) return;
-    var im = document.createElement('img');
-    im.className = 'sk-festnb'; im.src = '/assets/st-fest' + best[1] + '.webp' + V;
-    im.alt = '竣翔祝您' + best[2] + '快樂'; im.loading = 'lazy';
-    row.style.display = 'flex'; row.style.flexWrap = 'wrap'; row.style.alignItems = 'center'; row.style.gap = '8px';
-    var small = window.innerWidth < 761;
-    im.style.cssText = 'margin-left:auto;margin-right:' + (small ? '4px' : '22%') + ';width:auto;flex:none;pointer-events:none;transform:rotate(3deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.12));height:' + (small ? '78px' : '130px') + ';margin-top:' + (small ? '-6px' : '-30px') + ';margin-bottom:' + (small ? '-6px' : '-20px');
-    row.appendChild(im);
-  });
+  // 新聞按鈕列右邊不放節日貼圖（12/26 老闆：才不會跟其他貼圖干擾）
   // 12/26 老闆：「認識楊竣翔」卡片右邊空白也放節日貼圖
   [].forEach.call(document.querySelectorAll('.trustcard'), function (c) {
     if (c.querySelector('.sk-festtc') || window.innerWidth < 761) return;   // 手機版卡片沒空間，不放
