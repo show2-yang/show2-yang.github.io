@@ -138,6 +138,11 @@
         im.className = 'sk-stk'; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.loading = 'lazy';
         im.src = '/assets/st-' + R[i][1] + '.webp' + V;
         h.classList.add('sk-st'); h.appendChild(im);
+        // 12/26 老闆：貼圖不要超過格子——標題在有框的格子最上面時，貼圖不往上借空間
+        var box = h.parentElement, bs = getComputedStyle(box);
+        if (parseFloat(bs.borderTopWidth) > 0 && h.getBoundingClientRect().top - box.getBoundingClientRect().top < 70) {
+          im.style.marginTop = '6px'; im.style.alignSelf = 'flex-start';
+        }
         return;
       }
     }
@@ -152,7 +157,7 @@
 })();
 // 12/26 老闆交代：竣翔節日貼圖上網站。節日前 7 天到當天，結尾聯絡區的貼圖自動換成當期節日貼圖，過了自動換回。
 (function () {
-  var V = '?v=20261226a';
+  var V = '?v=20261226b';
   var E = [ // [月/日, 貼圖編號, 名稱]；農曆節日逐年寫死
     ['2027-02-06','01','新年'],['2027-02-20','02','元宵節'],['2027-06-09','03','端午節'],['2027-08-08','04','七夕'],['2027-09-15','05','中秋節'],['2027-12-22','06','冬至'],
     ['2028-01-26','01','新年'],['2028-02-09','02','元宵節'],['2028-05-28','03','端午節'],['2028-08-26','04','七夕'],['2028-10-03','05','中秋節'],['2028-12-21','06','冬至']
@@ -172,5 +177,28 @@
   if (!best) return;
   [].forEach.call(document.querySelectorAll('.cta .sk-ctast'), function (im) {
     im.src = '/assets/st-fest' + best[1] + '.webp' + V; im.alt = '竣翔祝您' + best[2] + '快樂';
+  });
+  // 12/26 老闆：新聞區「聽新聞／看全部新聞」按鈕那一排右邊空白也放節日貼圖
+  [].forEach.call(document.querySelectorAll('.nbtn'), function (b) {
+    var row = b.parentNode;
+    if (row.querySelector('.sk-festnb')) return;
+    var im = document.createElement('img');
+    im.className = 'sk-festnb'; im.src = '/assets/st-fest' + best[1] + '.webp' + V;
+    im.alt = '竣翔祝您' + best[2] + '快樂'; im.loading = 'lazy';
+    row.style.display = 'flex'; row.style.flexWrap = 'wrap'; row.style.alignItems = 'center'; row.style.gap = '8px';
+    var small = window.innerWidth < 761;
+    im.style.cssText = 'margin-left:auto;margin-right:' + (small ? '4px' : '22%') + ';width:auto;flex:none;pointer-events:none;transform:rotate(3deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.12));height:' + (small ? '78px' : '130px') + ';margin-top:' + (small ? '-6px' : '-30px') + ';margin-bottom:' + (small ? '-6px' : '-20px');
+    row.appendChild(im);
+  });
+  // 12/26 老闆：「認識楊竣翔」卡片右邊空白也放節日貼圖
+  [].forEach.call(document.querySelectorAll('.trustcard'), function (c) {
+    if (c.querySelector('.sk-festtc') || window.innerWidth < 761) return;   // 手機版卡片沒空間，不放
+    var small = false;
+    var im = document.createElement('img');
+    im.className = 'sk-festtc'; im.src = '/assets/st-fest' + best[1] + '.webp' + V;
+    im.alt = '竣翔祝您' + best[2] + '快樂'; im.loading = 'lazy';
+    c.style.display = 'flex'; c.style.alignItems = 'center';
+    im.style.cssText = 'margin-left:auto;width:auto;flex:none;pointer-events:none;transform:rotate(-3deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.12));height:' + (small ? '70px' : '120px') + ';margin-right:' + (small ? '0' : '24px');
+    c.appendChild(im);
   });
 })();
