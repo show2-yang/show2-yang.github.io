@@ -204,7 +204,7 @@
     im.src = '/assets/st-fest' + best[1] + '.webp' + V; im.alt = '竣翔祝您' + best[2] + '快樂'; im.removeAttribute('aria-hidden');
     im.classList.add('sk-festnews');
     var sm = window.innerWidth < 761;
-    im.style.height = sm ? '110px' : '190px';
+    im.style.height = sm ? '86px' : '190px';
     im.style.marginLeft = 'auto'; im.style.marginRight = sm ? '0' : '6%';   // 12/26 老闆：電腦版放右邊空白處
     im.style.marginTop = sm ? '-10px' : '10px'; im.style.marginBottom = sm ? '0' : '-90px';   // 不把標題撐高
   });
