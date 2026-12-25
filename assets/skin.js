@@ -150,3 +150,27 @@
   var h4 = document.querySelector('.sk-404jx img');
   if (h4) h4.src = '/assets/st-what.webp' + V;
 })();
+// 12/26 老闆交代：竣翔節日貼圖上網站。節日前 7 天到當天，結尾聯絡區的貼圖自動換成當期節日貼圖，過了自動換回。
+(function () {
+  var V = '?v=20261226a';
+  var E = [ // [月/日, 貼圖編號, 名稱]；農曆節日逐年寫死
+    ['2027-02-06','01','新年'],['2027-02-20','02','元宵節'],['2027-06-09','03','端午節'],['2027-08-08','04','七夕'],['2027-09-15','05','中秋節'],['2027-12-22','06','冬至'],
+    ['2028-01-26','01','新年'],['2028-02-09','02','元宵節'],['2028-05-28','03','端午節'],['2028-08-26','04','七夕'],['2028-10-03','05','中秋節'],['2028-12-21','06','冬至']
+  ];
+  var now = new Date(Date.now() + 8 * 3600e3), Y = now.getUTCFullYear();
+  var today = Date.UTC(Y, now.getUTCMonth(), now.getUTCDate());
+  [Y, Y + 1].forEach(function (y) {
+    var p = function (m, d) { return y + '-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d; };
+    var may1 = new Date(Date.UTC(y, 4, 1)).getUTCDay(), md = 1 + (7 - may1) % 7 + 7; // 五月第二個星期日
+    E.push([p(1,1),'07','元旦'],[p(2,14),'08','情人節'],[p(5,md),'09','母親節'],[p(8,8),'10','父親節'],[p(10,10),'11','國慶日'],[p(10,31),'12','萬聖節'],[p(12,25),'13','聖誕節']);
+  });
+  var best = null, bd = 99;
+  E.forEach(function (e) {
+    var a = e[0].split('-'), d = (Date.UTC(+a[0], +a[1] - 1, +a[2]) - today) / 864e5;
+    if (d >= 0 && d <= 7 && d < bd) { bd = d; best = e; }
+  });
+  if (!best) return;
+  [].forEach.call(document.querySelectorAll('.cta .sk-ctast'), function (im) {
+    im.src = '/assets/st-fest' + best[1] + '.webp' + V; im.alt = '竣翔祝您' + best[2] + '快樂';
+  });
+})();
