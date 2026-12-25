@@ -205,8 +205,8 @@
     im.classList.add('sk-festnews');
     var sm = window.innerWidth < 761;
     im.style.height = sm ? '110px' : '190px';
-    im.style.marginLeft = sm ? 'auto' : '70px';                    // 電腦版緊貼日期右邊
-    im.style.marginTop = sm ? '-10px' : '-14px'; im.style.marginBottom = sm ? '0' : '-40px';   // 不把標題撐高
+    im.style.marginLeft = 'auto'; im.style.marginRight = sm ? '0' : '6%';   // 12/26 老闆：電腦版放右邊空白處
+    im.style.marginTop = sm ? '-10px' : '10px'; im.style.marginBottom = sm ? '0' : '-90px';   // 不把標題撐高
   });
   // 「有好消息」改放「認識楊竣翔」卡片右邊（電腦版）
   [].forEach.call(document.querySelectorAll('.trustcard'), function (c) {
