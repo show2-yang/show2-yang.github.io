@@ -179,6 +179,21 @@
     im.src = '/assets/st-fest' + best[1] + '.webp' + V; im.alt = '竣翔祝您' + best[2] + '快樂';
   });
   // 新聞按鈕列右邊不放節日貼圖（12/26 老闆：才不會跟其他貼圖干擾）
+  // 12/26 老闆：手機版放在開頭大區塊「電話／LINE 加好友」按鈕右邊空白（越接近頂部越好）
+  if (window.innerWidth < 761) {
+    [].forEach.call(document.querySelectorAll('.txt'), function (box) {
+      var tel = box.querySelector('a.btn[href^="tel:"]'), line = box.querySelector('a.btn.line');
+      if (!tel || !line || box.querySelector('.sk-festtop')) return;
+      box.style.position = 'relative';                 // 先設定，下面位置才以這個區塊為準
+      var top = tel.offsetTop, h = Math.min(130, line.offsetTop + line.offsetHeight - top);
+      var free = box.clientWidth - Math.max(tel.offsetLeft + tel.offsetWidth, line.offsetLeft + line.offsetWidth);
+      if (h < 60 || free < h * 0.95) return;          // 空間不夠就不放，不擠到按鈕
+      var im = document.createElement('img');
+      im.className = 'sk-festtop'; im.src = '/assets/st-fest' + best[1] + '.webp' + V; im.alt = '竣翔祝您' + best[2] + '快樂';
+      im.style.cssText = 'position:absolute;right:0;width:auto;pointer-events:none;transform:rotate(3deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));top:' + top + 'px;height:' + h + 'px';
+      box.appendChild(im);
+    });
+  }
   // 12/26 老闆：「認識楊竣翔」卡片右邊空白也放節日貼圖
   [].forEach.call(document.querySelectorAll('.trustcard'), function (c) {
     if (c.querySelector('.sk-festtc') || window.innerWidth < 761) return;   // 手機版卡片沒空間，不放
