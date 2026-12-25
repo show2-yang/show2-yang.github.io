@@ -166,7 +166,7 @@ body.sk{background:var(--sk-bg)!important;color:var(--sk-fg)!important;font-fami
 .sk .cta.sk-two{padding-right:360px!important}
 .sk .cta.sk-two .sk-mascot{width:150px;right:30px}
 .sk .cta.sk-two .sk-mascot-b{right:196px}
-.sk footer .wrap::before,.sk footer .wrap.m2::before{width:240px!important;height:110px!important;background:url(/assets/mascot-s.webp) left center/110px 110px no-repeat,url(/assets/mascot2-s.webp) right center/110px 110px no-repeat!important}
+.sk footer .wrap::before,.sk footer .wrap.m2::before{width:270px!important;height:110px!important;background:url(/assets/mascot-s.webp) left center/110px 110px no-repeat,url(/assets/mascot2-s.webp) right center/110px 110px no-repeat!important}
 @media (max-width:760px){
   .sk .cta.sk-two{padding:24px 22px 150px!important}
   .sk .cta.sk-two .sk-mascot{width:110px;right:auto;left:22px}
@@ -214,3 +214,5 @@ body.sk{background:var(--sk-bg)!important;color:var(--sk-fg)!important;font-fami
   .sk .cta.sk-two .sk-mascot-b.sk-ctast{width:155px}
 }
 @media (min-width:761px){.sk .cta.sk-two{padding-right:420px!important}.sk .cta.sk-two .sk-mascot{right:22px}.sk .cta.sk-two .sk-mascot-b.sk-ctast{right:178px}}
+/* 12/26 老闆：節日期間結尾聯絡區放兩隻吉祥物並排，中間留一點空 */
+@media (min-width:761px){.sk .cta.sk-two .sk-mascot-b:not(.sk-ctast){right:200px}}

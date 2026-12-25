@@ -175,8 +175,12 @@
     if (d >= 0 && d <= 7 && d < bd) { bd = d; best = e; }
   });
   if (!best) return;
+  // 12/26 老闆：節日貼圖已移到新聞標題旁，結尾聯絡區改放兩隻吉祥物（原版＋活力版並排）
   [].forEach.call(document.querySelectorAll('.cta .sk-ctast'), function (im) {
-    im.src = '/assets/st-fest' + best[1] + '.webp' + V; im.alt = '竣翔祝您' + best[2] + '快樂';
+    var a = im.parentNode.querySelector('.sk-mascot:not(.sk-mascot-b)');
+    var other = a && /mascot2/.test(a.getAttribute('src')) ? 'mascot' : 'mascot2';
+    im.src = '/assets/' + other + '.webp?v=20261221a'; im.alt = '竣翔的吉祥物小房子';
+    im.classList.remove('sk-ctast');
   });
   // 新聞按鈕列右邊不放節日貼圖（12/26 老闆：才不會跟其他貼圖干擾）
   // 12/26 老闆：手機版放在開頭大區塊「電話／LINE 加好友」按鈕右邊空白（越接近頂部越好）
@@ -194,13 +198,23 @@
       box.appendChild(im);
     });
   }
-  // 12/26 老闆：「認識楊竣翔」卡片右邊空白也放節日貼圖
+  // 12/26 老闆：節日貼圖和「當日新聞」標題旁的「有好消息」對調，節日貼圖放大、在新聞日期旁邊
+  [].forEach.call(document.querySelectorAll('.sk h2 .sk-stk'), function (im) {
+    if (im.src.indexOf('st-goodnews') < 0) return;
+    im.src = '/assets/st-fest' + best[1] + '.webp' + V; im.alt = '竣翔祝您' + best[2] + '快樂'; im.removeAttribute('aria-hidden');
+    im.classList.add('sk-festnews');
+    var sm = window.innerWidth < 761;
+    im.style.height = sm ? '110px' : '190px';
+    im.style.marginLeft = sm ? 'auto' : '28px';                    // 電腦版緊貼日期右邊
+    im.style.marginTop = sm ? '-10px' : '-50px'; im.style.marginBottom = sm ? '0' : '-14px';   // 不把標題撐高
+  });
+  // 「有好消息」改放「認識楊竣翔」卡片右邊（電腦版）
   [].forEach.call(document.querySelectorAll('.trustcard'), function (c) {
     if (c.querySelector('.sk-festtc') || window.innerWidth < 761) return;   // 手機版卡片沒空間，不放
     var small = false;
     var im = document.createElement('img');
-    im.className = 'sk-festtc'; im.src = '/assets/st-fest' + best[1] + '.webp' + V;
-    im.alt = '竣翔祝您' + best[2] + '快樂'; im.loading = 'lazy';
+    im.className = 'sk-festtc'; im.src = '/assets/st-goodnews.webp?v=20261223b';   // 12/26 老闆：和新聞標題的貼圖對調
+    im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.loading = 'lazy';
     c.style.display = 'flex'; c.style.alignItems = 'center';
     im.style.cssText = 'margin-left:auto;width:auto;flex:none;pointer-events:none;transform:rotate(-3deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.12));height:' + (small ? '70px' : '120px') + ';margin-right:' + (small ? '0' : '24px');
     c.appendChild(im);
