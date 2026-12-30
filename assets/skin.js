@@ -93,12 +93,11 @@
 // 12/23 老闆同意：竣翔 Q 版角色（ChatGPT 生圖、去背）。只放空白處，不蓋照片與文字。
 (function () {
   var V = '?v=20261223a';
-  // 1) 加 LINE 好友條：按鈕旁放揮手的竣翔
-  [].forEach.call(document.querySelectorAll('.sk-oa'), function (d) {
-    var im = document.createElement('img');
-    im.className = 'sk-oa-jx'; im.src = '/assets/jx-wave-s.webp' + V; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.width = 52; im.height = 80;
-    d.appendChild(im);
-  });
+  // 1) 12/31 減量：加 LINE 好友條旁的揮手竣翔拿掉
+  // 12/31 減量：頁尾兩隻小房子拿掉（結尾聯絡區已有一隻）
+  var st = document.createElement('style');
+  st.textContent = '.sk footer .wrap::before,.sk footer .wrap.m2::before{display:none!important}';
+  document.head.appendChild(st);
   // 2) 找不到網頁（404）：竣翔指路帶回首頁
   var h = document.querySelector('.cta h2');
   if (h && h.textContent.trim() === '找不到這個網頁') {
@@ -127,12 +126,15 @@
     [/成交|行情|實價|價格|房價|單價|每坪/, 'analysis'], [/留言|聯絡|問我/, 'service'],
     [/在賣|物件/, 'dreamhome'], [/其他社區|附近社區|同區/, 'buy'], [/學區|學校|社區介紹|基本資料|規模/, 'local']
   ];
+  // 12/31 減量（老闆同意小搜＋小美建議）：首頁標題旁只留「交給我」（新聞標題位置留給節日貼圖），其他頁標題旁一律不放
+  var ALLOW = location.pathname === '/' ? { jiaogeiwo: 1, goodnews: 1 } : {};
   var used = {}, n = 0, MAX = location.pathname === '/' ? 12 : 7;
   [].forEach.call(document.querySelectorAll('.sk h2'), function (h) {
     if (n >= MAX || h.closest('.cta') || h.querySelector('img')) return;
     var t = h.textContent;
     for (var i = 0; i < R.length; i++) {
       if (R[i][0].test(t) && !used[R[i][1]]) {
+        if (!ALLOW[R[i][1]]) return;
         used[R[i][1]] = 1; n++;
         var im = document.createElement('img');
         im.className = 'sk-stk'; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.loading = 'lazy';
@@ -174,30 +176,13 @@
     var a = e[0].split('-'), d = (Date.UTC(+a[0], +a[1] - 1, +a[2]) - today) / 864e5;
     if (d >= 0 && d <= 7 && d < bd) { bd = d; best = e; }
   });
-  if (!best) return;
-  // 12/26 老闆：節日貼圖已移到新聞標題旁，結尾聯絡區改放兩隻吉祥物（原版＋活力版並排）
-  [].forEach.call(document.querySelectorAll('.cta .sk-ctast'), function (im) {
-    var a = im.parentNode.querySelector('.sk-mascot:not(.sk-mascot-b)');
-    var other = a && /mascot2/.test(a.getAttribute('src')) ? 'mascot' : 'mascot2';
-    im.src = '/assets/' + other + '.webp?v=20261221a'; im.alt = '竣翔的吉祥物小房子';
-    im.classList.remove('sk-ctast');
-  });
-  // 新聞按鈕列右邊不放節日貼圖（12/26 老闆：才不會跟其他貼圖干擾）
-  // 12/26 老闆：手機版放在開頭大區塊「電話／LINE 加好友」按鈕右邊空白（越接近頂部越好）
-  if (window.innerWidth < 761) {
-    [].forEach.call(document.querySelectorAll('.txt'), function (box) {
-      var tel = box.querySelector('a.btn[href^="tel:"]'), line = box.querySelector('a.btn.line');
-      if (!tel || !line || box.querySelector('.sk-festtop')) return;
-      box.style.position = 'relative';                 // 先設定，下面位置才以這個區塊為準
-      var top = tel.offsetTop, h = Math.min(130, line.offsetTop + line.offsetHeight - top);
-      var free = box.clientWidth - Math.max(tel.offsetLeft + tel.offsetWidth, line.offsetLeft + line.offsetWidth);
-      if (h < 60 || free < h * 0.95) return;          // 空間不夠就不放，不擠到按鈕
-      var im = document.createElement('img');
-      im.className = 'sk-festtop'; im.src = '/assets/st-fest' + best[1] + '.webp' + V; im.alt = '竣翔祝您' + best[2] + '快樂';
-      im.style.cssText = 'position:absolute;right:0;width:auto;pointer-events:none;transform:rotate(3deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));top:' + top + 'px;height:' + h + 'px';
-      box.appendChild(im);
-    });
+  // 12/31 減量：不是節日期間，新聞標題旁不放貼圖
+  if (!best) {
+    [].forEach.call(document.querySelectorAll('.sk h2 .sk-stk'), function (im) { if (im.src.indexOf('st-goodnews') >= 0) im.remove(); });
+    return;
   }
+  // 12/31 減量：結尾聯絡區固定「一隻小房子＋一張交給竣翔最安心」，節日也不換成第二隻小房子
+  // 12/31 減量：電話、LINE 按鈕旁的節日貼圖拿掉（會搶按鈕）
   // 12/26 老闆：節日貼圖和「當日新聞」標題旁的「有好消息」對調，節日貼圖放大、在新聞日期旁邊
   [].forEach.call(document.querySelectorAll('.sk h2 .sk-stk'), function (im) {
     if (im.src.indexOf('st-goodnews') < 0) return;
@@ -208,15 +193,5 @@
     im.style.marginLeft = 'auto'; im.style.marginRight = sm ? '0' : '6%';   // 12/26 老闆：電腦版放右邊空白處
     im.style.marginTop = sm ? '-10px' : '10px'; im.style.marginBottom = sm ? '0' : '-90px';   // 不把標題撐高
   });
-  // 「有好消息」改放「認識楊竣翔」卡片右邊（電腦版）
-  [].forEach.call(document.querySelectorAll('.trustcard'), function (c) {
-    if (c.querySelector('.sk-festtc') || window.innerWidth < 761) return;   // 手機版卡片沒空間，不放
-    var small = false;
-    var im = document.createElement('img');
-    im.className = 'sk-festtc'; im.src = '/assets/st-goodnews.webp?v=20261223b';   // 12/26 老闆：和新聞標題的貼圖對調
-    im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.loading = 'lazy';
-    c.style.display = 'flex'; c.style.alignItems = 'center';
-    im.style.cssText = 'margin-left:auto;width:auto;flex:none;pointer-events:none;transform:rotate(-3deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.12));height:' + (small ? '70px' : '120px') + ';margin-right:' + (small ? '0' : '24px');
-    c.appendChild(im);
-  });
+  // 12/31 減量：「認識楊竣翔」卡片旁的「有好消息」拿掉（卡片已有本人照片）
 })();
