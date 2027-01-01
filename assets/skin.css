@@ -216,3 +216,7 @@ body.sk{background:var(--sk-bg)!important;color:var(--sk-fg)!important;font-fami
   .sk .cta.sk-two .sk-mascot-b.sk-ctast{width:155px}
 }
 @media (min-width:761px){.sk .cta.sk-two{padding-right:420px!important}.sk .cta.sk-two .sk-mascot{right:22px}.sk .cta.sk-two .sk-mascot-b.sk-ctast{right:178px}}
+/* 01/01 全站複查：結尾聯絡區的小房子＋「交給竣翔最安心」被右下角「回首頁 ▲▼」浮動按鈕蓋到（手機 320～375、平板與小筆電 768～1180）——圖往左讓出按鈕位置，文字區跟著讓 */
+@media(max-width:760px){.sk .cta.sk-two .sk-mascot{width:clamp(78px,calc(100vw - 275px),100px)!important}.sk .cta.sk-two .sk-mascot-b.sk-ctast{width:clamp(88px,calc(100vw - 245px),130px)!important;left:calc(28px + clamp(78px,calc(100vw - 275px),100px))!important}}
+@media(min-width:761px){.sk .cta.sk-two .sk-mascot{right:clamp(22px,calc(100px - (100vw - 1048px)/2),84px)!important}.sk .cta.sk-two .sk-mascot-b.sk-ctast{right:calc(clamp(22px,calc(100px - (100vw - 1048px)/2),84px) + 156px)!important}.sk .cta.sk-two{padding-right:calc(400px + clamp(22px,calc(100px - (100vw - 1048px)/2),84px))!important}}
+@media(min-width:761px) and (max-width:960px){.sk .cta.sk-two .sk-mascot{width:120px!important}.sk .cta.sk-two .sk-mascot-b.sk-ctast{width:165px!important;right:calc(84px + 126px)!important}.sk .cta.sk-two{padding-right:calc(84px + 310px)!important}}
