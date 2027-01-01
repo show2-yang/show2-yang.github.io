@@ -220,3 +220,5 @@ body.sk{background:var(--sk-bg)!important;color:var(--sk-fg)!important;font-fami
 @media(max-width:760px){.sk .cta.sk-two .sk-mascot{width:clamp(78px,calc(100vw - 275px),100px)!important}.sk .cta.sk-two .sk-mascot-b.sk-ctast{width:clamp(88px,calc(100vw - 245px),130px)!important;left:calc(28px + clamp(78px,calc(100vw - 275px),100px))!important}}
 @media(min-width:761px){.sk .cta.sk-two .sk-mascot{right:clamp(22px,calc(100px - (100vw - 1048px)/2),84px)!important}.sk .cta.sk-two .sk-mascot-b.sk-ctast{right:calc(clamp(22px,calc(100px - (100vw - 1048px)/2),84px) + 156px)!important}.sk .cta.sk-two{padding-right:calc(400px + clamp(22px,calc(100px - (100vw - 1048px)/2),84px))!important}}
 @media(min-width:761px) and (max-width:960px){.sk .cta.sk-two .sk-mascot{width:120px!important}.sk .cta.sk-two .sk-mascot-b.sk-ctast{width:165px!important;right:calc(84px + 126px)!important}.sk .cta.sk-two{padding-right:calc(84px + 310px)!important}}
+/* 01/01 老闆：404 頁竣翔旁的對話框在 320、768 寬被擠成一行兩個字——對話框最少 11 字寬，放不下就換到圖下面 */
+.sk-404jx{flex-wrap:wrap}.sk-404jx span{flex:0 1 auto;min-width:min(11em,100%);white-space:nowrap}
