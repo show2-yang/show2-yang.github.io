@@ -195,3 +195,52 @@
   });
   // 12/31 減量：「認識楊竣翔」卡片旁的「有好消息」拿掉（卡片已有本人照片）
 })();
+
+/* 避免換行後只剩六個字以內佔一整行 */
+(function () {
+  var SEL = 'h1,h2,h3,h4,h5,p,li,a,button,summary,label,span,small,strong,b,em,div,td,th,dt,dd,figcaption,blockquote';
+  function block(n) { var e = n.parentElement; while (e && getComputedStyle(e).display === 'inline') e = e.parentElement; return e; }
+  function short(el) {
+    var w = document.createTreeWalker(el, 5), n, r = document.createRange(), top = null, h = 0, cnt = 0, most = 0, lines = 1, bad = false;
+    function end() { if (lines > 1 && cnt > 0 && cnt <= 6 && cnt < most * 0.6) bad = true; top = null; cnt = 0; most = 0; lines = 1; }
+    while ((n = w.nextNode())) {
+      if (n.nodeType === 1) { if (n.tagName === 'BR' && block(n) === el) end(); continue; }
+      if (block(n) !== el) continue;
+      for (var i = 0; i < n.length; i++) {
+        if (/\s/.test(n.data[i])) continue;
+        r.setStart(n, i); r.setEnd(n, i + 1);
+        var c = r.getClientRects()[0]; if (!c || !c.width) continue;
+        if (top === null) { top = c.top; h = c.height; }
+        else if (c.top - top > h * 0.6) { top = c.top; h = c.height; lines++; most = Math.max(most, cnt); cnt = 0; }
+        cnt++;
+      }
+    }
+    end(); return bad;
+  }
+  function fix(el) {
+    if (el.hasAttribute('data-nw')) { el.setAttribute('style', el.getAttribute('data-nw')); el.removeAttribute('data-nw'); }
+    if (!short(el)) return;
+    var old = el.getAttribute('style') || '';
+    el.setAttribute('data-nw', old);
+    function set(k, v) { el.style.setProperty(k, v, 'important'); }
+    set('text-wrap', 'balance');
+    if (!short(el)) return;
+    var cs = getComputedStyle(el), size = parseFloat(cs.fontSize), l = parseFloat(cs.paddingLeft), rt = parseFloat(cs.paddingRight), mid = cs.textAlign === 'center';
+    for (var k = 0.97; k >= 0.87; k -= 0.03) { set('font-size', (size * k) + 'px'); if (!short(el)) return; }
+    el.setAttribute('style', old); set('text-wrap', 'balance');
+    for (var d = 6; d <= el.clientWidth * 0.45; d += 6) {
+      set('padding-right', (rt + (mid ? d / 2 : d)) + 'px'); if (mid) set('padding-left', (l + d / 2) + 'px');
+      if (!short(el)) return;
+    }
+    el.setAttribute('style', old);
+  }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) fix(e.target); }); }, { rootMargin: '300px' });
+  function scan() { io.disconnect(); [].forEach.call(document.body.querySelectorAll(SEL), function (el) { if (getComputedStyle(el).display !== 'inline' && el.textContent.trim().length > 2) io.observe(el); }); }
+  var t, width = window.innerWidth;
+  function later() { clearTimeout(t); t = setTimeout(scan, 150); }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(scan);
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', later);
+  new MutationObserver(later).observe(document.body, { childList: true, subtree: true, characterData: true });
+  document.addEventListener('toggle', later, true);
+  window.addEventListener('resize', function () { if (window.innerWidth !== width) { width = window.innerWidth; later(); } });
+})();
